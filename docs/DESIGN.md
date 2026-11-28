@@ -57,7 +57,7 @@
 - Errores: 404 (escritorio y móvil) y 500 ("Algo se enredó de nuestro lado.").
 
 ## Loader inicial · opción B
-- Solo en la primera visita. Duración real: 1,2 s de carga + 0,7 s en "listo" + 0,45 s de salida.
+- En cada carga completa del sitio (recargas incluidas; no al navegar entre páginas). Duración real: 1,2 s de carga + 0,7 s en "listo" + 0,45 s de salida.
 - Progreso = 36 contornos del Núcleo que se trazan en orden (el anillo en curso, parcial). Número en el centro; debajo "Preparando las líneas…".
 - Degradado cónico acento-profundo → acento → acento-2 que gira (~1 vuelta cada 5,7 s). Opacidad de anillos de 35 % a 100 %.
 - Final: ✓ en el centro, el núcleo "respira" (+6 %) y se expande ×3,4 mientras se desvanece.

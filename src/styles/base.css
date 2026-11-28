@@ -202,6 +202,39 @@
     }
   }
 
+  /*
+   * Initial loader (every full page load). Hidden unless the inline script set data-loader;
+   * a CSS failsafe hides it after 5 s in case the app never hydrates.
+   */
+  .site-loader {
+    display: none;
+  }
+
+  :root[data-loader] {
+    overflow: hidden;
+
+    .site-loader {
+      display: block;
+      animation: loader-failsafe var(--duration-base) 5s forwards;
+    }
+
+    /* The banner entrance waits for the loader. */
+    .word-reveal {
+      animation-play-state: paused;
+    }
+  }
+
+  .loader-logo {
+    animation: fade-in var(--duration-base) var(--ease-out) both;
+  }
+
+  @keyframes loader-failsafe {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+
   /* Headline: words appear one by one on load. Reduced motion: fade only. */
   .word-reveal {
     display: inline-block;

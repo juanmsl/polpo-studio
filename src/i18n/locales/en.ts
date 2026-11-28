@@ -102,6 +102,10 @@ export const en: Translation = {
       'Evolution',
     ],
   },
+  loader: {
+    preparing: 'Preparing the lines…',
+    ready: 'Ready',
+  },
   notFound: {
     eyebrow: 'Error 404 · Page not found',
     title: 'We looked under every single line… nothing.',

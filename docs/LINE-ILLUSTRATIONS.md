@@ -91,7 +91,7 @@ al 100 %: "✓", respiración +6 % (seno durante 500 ms), pausa 700 ms,
 salida 450 ms: escala ×(1 + 2.4·e) y opacidad 1 − e
 ```
 
-Solo primera visita; reducir movimiento → fundido del logo.
+En cada carga completa del sitio; reducir movimiento → fundido del logo.
 
 ## 6. 404 y 500
 

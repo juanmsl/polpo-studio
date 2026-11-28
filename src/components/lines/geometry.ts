@@ -178,13 +178,16 @@ export const coreCenter = (frame: Frame): Point => {
 export const coreRadius = (frame: Frame) =>
   CORE.radiusRatio * Math.min(frame.layout.width, frame.layout.height) * frame.scale;
 
-export const corePoint = (frame: Frame, k: number, theta: number, time: number): Point => {
-  const [cx, cy] = coreCenter(frame);
-  const radius = coreRadius(frame);
+/**
+ * Point of contour `k` of a Núcleo centered at `center` with outer radius `radius`.
+ * `time` (ms) makes it breathe. Shared by the background and the initial loader.
+ */
+export const contourPoint = (center: Point, radius: number, k: number, theta: number, time: number): Point => {
   const s = 1 - k / (CORE.contours + 6);
   const ph = k * 0.09 + time / 1400;
-  const centerX = cx + 18 * frame.scale * Math.sin(k * 0.25);
-  const centerY = cy + 12 * frame.scale * Math.cos(k * 0.2);
+  // Center drift: 18 / 12 px for the 304 px desktop core.
+  const centerX = center[0] + radius * (18 / 304) * Math.sin(k * 0.25);
+  const centerY = center[1] + radius * (12 / 304) * Math.cos(k * 0.2);
   const r =
     radius *
     s *
@@ -195,6 +198,9 @@ export const corePoint = (frame: Frame, k: number, theta: number, time: number):
 
   return [centerX + r * Math.cos(theta), centerY + r * Math.sin(theta) * 0.86];
 };
+
+export const corePoint = (frame: Frame, k: number, theta: number, time: number): Point =>
+  contourPoint(coreCenter(frame), coreRadius(frame), k, theta, time);
 
 /** Deforms a point towards the cursor with a gaussian falloff. */
 export const pullTowards = (frame: Frame, point: Point, target: Point | null): Point => {

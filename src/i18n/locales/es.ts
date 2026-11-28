@@ -100,6 +100,10 @@ export const es = {
       'Evolución',
     ],
   },
+  loader: {
+    preparing: 'Preparando las líneas…',
+    ready: 'Listo',
+  },
   notFound: {
     eyebrow: 'Error 404 · Página no encontrada',
     title: 'Buscamos hasta debajo de cada línea… y nada.',

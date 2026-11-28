@@ -50,7 +50,7 @@ El nombre viene de *polpo* (“pulpo” en italiano): inteligencia, curiosidad, 
 - **Barra de tema** vertical, centrada en el lateral derecho: modo claro/oscuro · 5 paletas · tono personalizado · líneas de fondo (Campo / Núcleo). En móvil y tablet es un botón flotante que abre una hoja.
 - Fondo de líneas del banner: **al azar en cada visita** entre **Campo** y **Núcleo**.
 - Banner: “Hagamos real tu próxima idea.” con una **terminal** donde se escribe la idea + chips de sugerencia; marquesina de servicios al pie.
-- **Loader inicial: opción B “El núcleo se dibuja”** — solo primera visita.
+- **Loader inicial: opción B “El núcleo se dibuja”** — en cada carga completa del sitio (no al navegar entre páginas).
 - 404: “Buscamos hasta debajo de cada línea… y nada.” — evitar la palabra “brazos” en mensajes de error.
 
 ## Reglas de implementación

@@ -3,11 +3,12 @@ import { useEffect, useRef } from 'react';
 
 import { LineRenderer, type LinePalette, type Rgb } from './line-renderer';
 
+import { isLoaderActive, LOADER_DONE_EVENT } from '@/components/loader/loader-script';
 import { useTheme } from '@/theme/preferences';
 
 const MAX_DPR = 2;
 
-const parseColor = (value: string): Rgb => {
+export const parseColor = (value: string): Rgb => {
   const numbers = value.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0];
 
   // color(srgb r g b) uses 0–1 channels; rgb() uses 0–255.
@@ -17,7 +18,7 @@ const parseColor = (value: string): Rgb => {
 };
 
 /** Resolves theme tokens (including light-dark()) to RGB through a probe element. */
-const readPalette = (probe: HTMLElement, isDark: boolean): LinePalette => {
+export const readPalette = (probe: HTMLElement, isDark: boolean): LinePalette => {
   const read = (token: string) => {
     probe.style.color = `var(${token})`;
 
@@ -150,12 +151,30 @@ export const LineBackground = ({ className, readingFade = true }: LineBackground
       return;
     }
 
-    renderer.setMode(theme.background);
+    const background = theme.background;
 
-    if (!hasDrawn.current) {
-      hasDrawn.current = true;
-      renderer.playEntrance();
+    if (hasDrawn.current) {
+      renderer.setMode(background);
+
+      return;
     }
+
+    // First draw: the entrance plays after the initial loader (if it is showing).
+    const draw = () => {
+      hasDrawn.current = true;
+      renderer.setMode(background);
+      renderer.playEntrance();
+    };
+
+    if (!isLoaderActive()) {
+      draw();
+
+      return;
+    }
+
+    window.addEventListener(LOADER_DONE_EVENT, draw, { once: true });
+
+    return () => window.removeEventListener(LOADER_DONE_EVENT, draw);
   }, [theme.background]);
 
   return (
