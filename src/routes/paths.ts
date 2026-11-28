@@ -12,6 +12,7 @@ export const ROUTE_PATHS = {
   services: { es: 'servicios', en: 'services' },
   service: { es: 'servicios/:slug', en: 'services/:slug' },
   projects: { es: 'proyectos', en: 'projects' },
+  project: { es: 'proyectos/:slug', en: 'projects/:slug' },
   contact: { es: 'contacto', en: 'contact' },
 } as const satisfies Record<string, Record<Language, string>>;
 

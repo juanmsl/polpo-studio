@@ -256,6 +256,23 @@
     }
   }
 
+  /* Projects: filtered grid fades in (300 ms); ribbons drift on hover. */
+  .projects-grid {
+    animation: fade-in var(--duration-base) var(--ease-out);
+  }
+
+  .project-ribbon {
+    transition: translate var(--duration-slow) var(--ease-out);
+
+    .project-card:hover & {
+      translate: -4% 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
   /* Accordion panels fade in when opened. */
   .service-panel:not([hidden]) {
     animation: fade-in var(--duration-base) var(--ease-out);

@@ -180,6 +180,43 @@ export const es = {
       },
     ],
   },
+  projectsSection: {
+    id: 'proyectos',
+    label: '02 — Proyectos',
+    title: 'Ideas que ya tienen forma.',
+    intro: 'Una muestra de lo que construimos. Pasa el cursor por un proyecto para verlo en movimiento.',
+    introShort: 'Una muestra de lo que construimos.',
+    filtersLabel: 'Filtrar proyectos',
+    filters: { all: 'Todos', web: 'Sitios web', app: 'Apps', ecommerce: 'E‑commerce', platform: 'Plataformas' },
+    exampleBadge: 'Caso de ejemplo',
+    viewCase: 'Ver caso',
+    viewAll: 'Ver todos los proyectos',
+    note: 'Los proyectos de esta sección son ejemplos y se reemplazarán por casos reales.',
+    // Example projects, to be replaced with real cases.
+    items: [
+      {
+        slug: 'tostadora-andina',
+        name: 'Tostadora Andina — tienda de café de especialidad',
+        type: 'Sitio web + E‑commerce',
+        year: '2026',
+        services: 'Estrategia · Diseño web · Comercio electrónico',
+      },
+      {
+        slug: 'ruta',
+        name: 'Ruta — reservas para clínicas',
+        type: 'App móvil',
+        year: '2026',
+        services: 'UX/UI · Apps y plataformas',
+      },
+      {
+        slug: 'atlas',
+        name: 'Atlas — panel de operaciones',
+        type: 'Plataforma',
+        year: '2026',
+        services: 'Desarrollo a medida · Integraciones',
+      },
+    ],
+  },
   loader: {
     preparing: 'Preparando las líneas…',
     ready: 'Listo',
