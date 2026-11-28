@@ -2,6 +2,8 @@ import { Typography } from 'polpo/components';
 import { Flex } from 'polpo/layouts';
 import { Trans, useTranslation } from 'react-i18next';
 
+import { LineBackground } from '@/components/lines/line-background';
+
 import type { RouteHandle } from '@/routes/paths';
 
 export const handle: RouteHandle = { routeId: 'home' };
@@ -23,8 +25,9 @@ const HomePage = () => {
         direction='column'
         jc='center'
         gap='1.5rem'
-        className='mx-auto min-h-dvh w-full max-w-content px-(--page-gutter)'
+        className='relative isolate min-h-dvh w-full px-(--page-gutter) lg:px-24'
       >
+        <LineBackground className='-z-10' />
         <Typography variant='small' noPadding className='text-foreground-soft'>
           {t('hero.path')} <span className='text-accent-text'>●</span> {t('hero.status')}
         </Typography>

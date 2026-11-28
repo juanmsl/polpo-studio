@@ -161,6 +161,47 @@
     }
   }
 
+  /*
+   * "Fundido lectura" from Figma: keeps line illustrations from competing with the copy.
+   * Mobile and tablet fade vertically (lines visible at the top); desktop fades from the left.
+   */
+  .reading-fade {
+    --fade: var(--color-background);
+
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      color-mix(in oklab, var(--fade) 60%, transparent) 0%,
+      transparent 12%,
+      color-mix(in oklab, var(--fade) 10%, transparent) 36%,
+      color-mix(in oklab, var(--fade) 90%, transparent) 50%,
+      var(--fade) 100%
+    );
+
+    @media (width >= 48rem) {
+      background: linear-gradient(
+        180deg,
+        color-mix(in oklab, var(--fade) 60%, transparent) 0%,
+        transparent 10%,
+        color-mix(in oklab, var(--fade) 10%, transparent) 38%,
+        color-mix(in oklab, var(--fade) 92%, transparent) 52%,
+        var(--fade) 100%
+      );
+    }
+
+    @media (width >= 64rem) {
+      inset-inline-end: auto;
+      inline-size: calc(820 / 1440 * 100%);
+      background: linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--fade) 94%, transparent) 0%,
+        color-mix(in oklab, var(--fade) 62%, transparent) 70%,
+        transparent 100%
+      );
+    }
+  }
+
   /* Hue slider: native range with a rainbow track. */
   .hue-slider {
     appearance: none;
