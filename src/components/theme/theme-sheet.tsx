@@ -1,10 +1,10 @@
-import { cn } from 'polpo/helpers';
 import { useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { CustomTonePopover } from './custom-tone-popover';
 import { PaletteSwatch } from './palette-swatch';
 
+import { cn } from '@/lib/cn';
 import { BACKGROUNDS, PALETTES } from '@/theme/palettes';
 import { setBackground, setColorScheme, setPalette, useTheme, type ColorScheme } from '@/theme/preferences';
 

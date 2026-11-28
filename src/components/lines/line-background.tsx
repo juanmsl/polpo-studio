@@ -1,9 +1,9 @@
-import { cn } from 'polpo/helpers';
 import { useEffect, useRef } from 'react';
 
 import { LineRenderer, type LinePalette, type Rgb } from './line-renderer';
 
 import { isLoaderActive, LOADER_DONE_EVENT } from '@/components/loader/loader-script';
+import { cn } from '@/lib/cn';
 import { useTheme } from '@/theme/preferences';
 
 const MAX_DPR = 2;

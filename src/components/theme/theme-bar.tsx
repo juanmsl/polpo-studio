@@ -1,5 +1,4 @@
 import { Tooltip } from 'polpo/components';
-import { cn } from 'polpo/helpers';
 import { useTranslation } from 'react-i18next';
 import { LuAudioLines, LuTarget } from 'react-icons/lu';
 
@@ -7,6 +6,7 @@ import { CustomTonePopover } from './custom-tone-popover';
 import { ModeIcon } from './mode-icon';
 import { PaletteSwatch } from './palette-swatch';
 
+import { cn } from '@/lib/cn';
 import { BACKGROUNDS, PALETTES, type Background } from '@/theme/palettes';
 import { setBackground, setPalette, toggleColorScheme, useTheme } from '@/theme/preferences';
 

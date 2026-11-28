@@ -1,6 +1,5 @@
-import { cn } from 'polpo/helpers';
-
 import isotypeUrl from '@/assets/brand/isotype-p-lines.svg?url';
+import { cn } from '@/lib/cn';
 
 /*
  * [P]OLPO studio: the isotype replaces the first letter at 1.2× the cap height, sitting on the baseline,

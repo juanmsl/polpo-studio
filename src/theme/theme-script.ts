@@ -7,6 +7,7 @@ import { BACKGROUNDS, STORAGE_KEYS } from './palettes';
  */
 export const THEME_SCRIPT = `(function () {
   var root = document.documentElement;
+  root.setAttribute('data-js', '');
   var backgrounds = ${JSON.stringify(BACKGROUNDS)};
   var background = null;
   try {

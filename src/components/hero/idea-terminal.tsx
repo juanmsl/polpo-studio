@@ -1,4 +1,3 @@
-import { cn } from 'polpo/helpers';
 import { useId, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
@@ -6,6 +5,7 @@ import { useNavigate } from 'react-router';
 import { useTypingHint } from './use-typing-hint';
 
 import { useLanguage } from '@/hooks/use-language';
+import { cn } from '@/lib/cn';
 import { getPath } from '@/routes/paths';
 
 /** "$ polpo iniciar --idea" terminal: a real field; Enter opens the contact form with the idea prefilled. */
@@ -36,9 +36,10 @@ export const IdeaTerminal = () => {
   return (
     <div className='flex w-full flex-col gap-2.5 md:gap-[1.375rem] lg:gap-4'>
       <form
+        id={t('hero.anchor')}
         onSubmit={onSubmit}
         className={cn(
-          'flex h-13 w-full items-center justify-between gap-3 rounded-md border border-accent-ui bg-surface pr-2 pl-4',
+          'flex h-13 w-full scroll-mt-40 items-center justify-between gap-3 rounded-md border border-accent-ui bg-surface pr-2 pl-4',
           'md:h-15 md:pr-3.5 md:pl-5 lg:max-w-[37.5rem] lg:border-accent-ui/45',
           'scheme-light:shadow-[0_8px_24px_rgb(77_51_153/0.08)]',
           'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent-text',

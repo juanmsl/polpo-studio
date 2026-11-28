@@ -1,9 +1,9 @@
-import { cn } from 'polpo/helpers';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { useLanguage } from '@/hooks/use-language';
 import { LANGUAGES } from '@/i18n/config';
+import { cn } from '@/lib/cn';
 import { useAlternatePath } from '@/routes/use-alternate-path';
 
 const useLanguageLinks = () => {

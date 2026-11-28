@@ -1,6 +1,6 @@
-import { cn } from 'polpo/helpers';
 import { LuPlus } from 'react-icons/lu';
 
+import { cn } from '@/lib/cn';
 import { PALETTES, type PaletteId } from '@/theme/palettes';
 
 const CUSTOM_GRADIENT = 'conic-gradient(from 90deg, #ff3b3b, #ffd23b, #3bff6e, #3bd9ff, #5b3bff, #ff3bd2, #ff3b3b)';
