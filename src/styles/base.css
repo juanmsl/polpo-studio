@@ -24,7 +24,8 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent-soft);
+    /* accent-soft in dark, accent-deep in light (accent-soft fails 3:1 on the light background). */
+    outline: 2px solid var(--color-accent-text);
     outline-offset: 2px;
   }
 

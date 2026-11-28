@@ -113,7 +113,7 @@ Tablet (834 px): titular del banner en H1 de escritorio (64), títulos de secci�
 | icono/… | 30 iconos | 24 px, trazo 1.6 px, extremos redondeados |
 | Aviso de cookies | — | 420 px, abajo a la izquierda |
 
-Estados generales: hover acento → acento-2 en 150 ms; foco = anillo 2 px en acento-suave con 2 px de separación; deshabilitado = 40 % de opacidad; objetivo táctil mínimo 44 × 44 px.
+Estados generales: hover acento → acento-2 en 150 ms; foco = anillo 2 px en `acento-texto` (acento-suave en oscuro, acento-profundo en claro) con 2 px de separación; deshabilitado = 40 % de opacidad; objetivo táctil mínimo 44 × 44 px.
 
 ## 7. Marca
 
