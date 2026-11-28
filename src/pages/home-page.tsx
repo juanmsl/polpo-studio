@@ -4,11 +4,15 @@ import { Trans, useTranslation } from 'react-i18next';
 
 import { LanguageSwitch } from '@/components/language-switch';
 
+import type { RouteHandle } from '@/routes/paths';
+
+export const handle: RouteHandle = { routeId: 'home' };
+
 /*
  * Temporary placeholder while the landing is built section by section.
  * It only exercises the tokens, fonts, i18n and language routing.
  */
-export const HomePage = () => {
+const HomePage = () => {
   const { t } = useTranslation();
 
   return (
@@ -40,3 +44,5 @@ export const HomePage = () => {
     </>
   );
 };
+
+export default HomePage;

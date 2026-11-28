@@ -1,36 +1,34 @@
-import i18n from 'i18next';
-import LanguageDetector from 'i18next-browser-languagedetector';
+import i18next, { type i18n } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
-import { FALLBACK_LANGUAGE, LANGUAGE_STORAGE_KEY, LANGUAGES } from './config';
+import { FALLBACK_LANGUAGE, LANGUAGES, type Language } from './config';
 import { en } from './locales/en';
 import { es } from './locales/es';
 
-i18n.on('languageChanged', language => {
-  document.documentElement.lang = language;
-});
+const resources = {
+  es: { translation: es },
+  en: { translation: en },
+};
 
-void i18n
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    resources: {
-      es: { translation: es },
-      en: { translation: en },
-    },
+const createInstance = (language: Language) => {
+  const instance = i18next.createInstance();
+
+  void instance.use(initReactI18next).init({
+    lng: language,
+    resources,
     supportedLngs: [...LANGUAGES],
-    nonExplicitSupportedLngs: true,
-    load: 'languageOnly',
     fallbackLng: FALLBACK_LANGUAGE,
+    initAsync: false,
     interpolation: {
       escapeValue: false,
     },
-    detection: {
-      order: ['path', 'localStorage', 'navigator'],
-      lookupFromPathIndex: 0,
-      lookupLocalStorage: LANGUAGE_STORAGE_KEY,
-      caches: ['localStorage'],
-    },
   });
 
-export { i18n };
+  return instance;
+};
+
+/* One instance per language: each page renders with the language of its URL, also at prerender time. */
+export const i18nInstances: Record<Language, i18n> = {
+  es: createInstance('es'),
+  en: createInstance('en'),
+};

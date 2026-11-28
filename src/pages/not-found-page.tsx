@@ -7,7 +7,7 @@ import { isLanguage } from '@/i18n/config';
 import { getPath } from '@/routes/paths';
 
 /* Temporary 404 placeholder; the designed version lives in Figma "08 · Marca y recursos". */
-export const NotFoundPage = () => {
+const NotFoundPage = () => {
   const { t, i18n } = useTranslation();
   const language = isLanguage(i18n.language) ? i18n.language : 'es';
 
@@ -36,3 +36,5 @@ export const NotFoundPage = () => {
     </>
   );
 };
+
+export default NotFoundPage;
