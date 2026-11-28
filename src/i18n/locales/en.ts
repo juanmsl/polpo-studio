@@ -218,6 +218,61 @@ export const en: Translation = {
       },
     ],
   },
+  processSection: {
+    id: 'process',
+    label: '03 — Process',
+    title: 'How we turn an idea into a product.',
+    intro:
+      'A clear process, with deliverables at every stage and no surprises. You decide whether we join you for one stage or all of them.',
+    introShort: 'Clear deliverables at every stage.',
+    deliverablesLabel: 'Deliverables',
+    stages: [
+      {
+        name: 'Discover',
+        duration: '1–2 weeks',
+        description: 'We understand your business, your users and your goals to define what to build.',
+        descriptionShort: 'We understand your business, users and goals.',
+        deliverables: ['Project brief', 'Sitemap', 'Proposal and budget'],
+      },
+      {
+        name: 'Design',
+        duration: '2–4 weeks',
+        description: 'We turn the strategy into flows, prototypes and an interface with identity.',
+        descriptionShort: 'Flows, prototypes and an interface with identity.',
+        deliverables: ['Clickable prototype', 'Design system', 'Final design'],
+      },
+      {
+        name: 'Build',
+        duration: '4–8 weeks',
+        description: 'We develop, integrate and test in an environment you can always access.',
+        descriptionShort: 'We develop, integrate and test with you.',
+        deliverables: ['Staging site', 'Integrations', 'Quality assurance'],
+      },
+      {
+        name: 'Launch and evolve',
+        duration: 'Ongoing',
+        description: 'We launch, measure and keep improving the product with you.',
+        descriptionShort: 'We launch, measure and keep improving.',
+        deliverables: ['Launch', 'Analytics', 'Monthly improvements'],
+      },
+    ],
+    clients: {
+      badge: 'Coming soon',
+      title: 'You’ll always know where your project stands.',
+      description:
+        'A client space to review progress, approve deliverables, share files and talk directly with the team.',
+      previewLabel: 'Client space preview (example)',
+      project: 'Tostadora Andina · Online store',
+      stage: 'Build',
+      pendingSummary: '1 deliverable to approve',
+      review: 'Review',
+      items: [
+        { name: 'Clickable prototype', status: 'done', label: 'Approved' },
+        { name: 'Final design', status: 'review', label: 'To review' },
+        { name: 'Payments integration', status: 'progress', label: 'In progress' },
+      ],
+    },
+  },
   loader: {
     preparing: 'Preparing the lines…',
     ready: 'Ready',

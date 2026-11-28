@@ -217,6 +217,61 @@ export const es = {
       },
     ],
   },
+  processSection: {
+    id: 'proceso',
+    label: '03 — Proceso',
+    title: 'Cómo convertimos una idea en producto.',
+    intro:
+      'Un proceso claro, con entregables en cada etapa y sin sorpresas. Tú decides si nos acompañas en una etapa o en todas.',
+    introShort: 'Entregables claros en cada etapa.',
+    deliverablesLabel: 'Entregables',
+    stages: [
+      {
+        name: 'Descubrir',
+        duration: '1–2 semanas',
+        description: 'Entendemos tu negocio, tus usuarios y tus objetivos para definir qué construir.',
+        descriptionShort: 'Entendemos tu negocio, usuarios y objetivos.',
+        deliverables: ['Brief del proyecto', 'Mapa del sitio', 'Propuesta y presupuesto'],
+      },
+      {
+        name: 'Diseñar',
+        duration: '2–4 semanas',
+        description: 'Convertimos la estrategia en flujos, prototipos y una interfaz con identidad.',
+        descriptionShort: 'Flujos, prototipos y una interfaz con identidad.',
+        deliverables: ['Prototipo navegable', 'Sistema de diseño', 'Diseño final'],
+      },
+      {
+        name: 'Construir',
+        duration: '4–8 semanas',
+        description: 'Desarrollamos, integramos y probamos en un entorno al que siempre tienes acceso.',
+        descriptionShort: 'Desarrollamos, integramos y probamos contigo.',
+        deliverables: ['Sitio en pruebas', 'Integraciones', 'Control de calidad'],
+      },
+      {
+        name: 'Lanzar y evolucionar',
+        duration: 'Continuo',
+        description: 'Publicamos, medimos y seguimos mejorando el producto contigo.',
+        descriptionShort: 'Publicamos, medimos y seguimos mejorando.',
+        deliverables: ['Lanzamiento', 'Analítica', 'Mejoras mensuales'],
+      },
+    ],
+    clients: {
+      badge: 'Próximamente',
+      title: 'Siempre sabrás en qué va tu proyecto.',
+      description:
+        'Un espacio para clientes donde revisar avances, aprobar entregables, compartir archivos y hablar directo con el equipo.',
+      previewLabel: 'Vista previa del espacio de clientes (ejemplo)',
+      project: 'Tostadora Andina · Tienda online',
+      stage: 'Construir',
+      pendingSummary: '1 entregable por aprobar',
+      review: 'Revisar',
+      items: [
+        { name: 'Prototipo navegable', status: 'done', label: 'Aprobado' },
+        { name: 'Diseño final', status: 'review', label: 'Por revisar' },
+        { name: 'Integración de pagos', status: 'progress', label: 'En curso' },
+      ],
+    },
+  },
   loader: {
     preparing: 'Preparando las líneas…',
     ready: 'Listo',

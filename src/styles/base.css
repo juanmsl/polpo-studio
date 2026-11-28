@@ -273,6 +273,15 @@
     }
   }
 
+  /* Client space preview: the progress bar fills when the block is revealed. */
+  .client-progress {
+    transition: width var(--duration-scene) var(--ease-out) var(--duration-slow);
+  }
+
+  :root[data-js] [data-reveal]:not([data-revealed]) .client-progress {
+    width: 0 !important;
+  }
+
   /* Accordion panels fade in when opened. */
   .service-panel:not([hidden]) {
     animation: fade-in var(--duration-base) var(--ease-out);
