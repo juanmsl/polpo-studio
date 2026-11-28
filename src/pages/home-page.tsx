@@ -2,8 +2,6 @@ import { Typography } from 'polpo/components';
 import { Flex } from 'polpo/layouts';
 import { Trans, useTranslation } from 'react-i18next';
 
-import { LanguageSwitch } from '@/components/language-switch';
-
 import type { RouteHandle } from '@/routes/paths';
 
 export const handle: RouteHandle = { routeId: 'home' };
@@ -38,8 +36,6 @@ const HomePage = () => {
         <Typography variant='header4' as='p' noPadding className='max-w-[48ch] text-foreground-soft'>
           {t('hero.body')}
         </Typography>
-
-        <LanguageSwitch />
       </Flex>
     </>
   );

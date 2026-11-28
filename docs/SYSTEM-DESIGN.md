@@ -34,7 +34,19 @@ Dos ejes independientes: **modo** (Oscuro / Claro) y **paleta** (Violeta, Lima, 
 | Ámbar | `#F5A524` | `#EF4444` | `#FCD38D` | `#D97706` | `#050505` |
 
 - Las ilustraciones de líneas usan además un tono "profundo" de inicio del degradado: Violeta `#4F46E5`, Lima `#0F766E`, Coral `#9A3412`, Cian `#1E3A8A`, Ámbar `#B45309`.
-- **Tono personalizado:** el visitante elige un tono (rueda/slider + saturación/brillo + HEX); se genera una escala de 6 pasos y de ella los 5 tokens de paleta.
+- **Tono personalizado:** el visitante elige un tono (rueda/slider + saturación/brillo + HEX); de él se derivan los tokens de paleta con estas reglas (HSL, valores en %):
+
+| Token | Regla (a partir del tono elegido `h, s, l`) |
+|---|---|
+| `acento` | el tono elegido tal cual |
+| `acento-2` | **tono +35°** · `s + 8` (máx. 100) · `l + 8` (máx. 85). Si su luminancia relativa (WCAG) pasa de **0,70**, bajar `l` de 1 en 1 hasta quedar ≤ 0,70 (evita amarillos estridentes, p. ej. naranja `#F97316` → `#E1E000` en vez de `#FFFE39`) |
+| `acento-suave` | mismo tono y saturación, `l = 82` |
+| `acento-profundo` | mismo tono y saturación, `l − 12` |
+| profundo de ilustraciones | tono −15°, misma saturación, `l = máx(30, l − 12)` |
+| `sobre-acento` | `#050505` si la luminancia relativa de `acento` > 0,45; si no, `#FFFFFF` |
+
+  Ejemplos con la regla de acento-2: `#7C5CFF` → `#E485FF` · `#10B981` → `#0AB0E8` · `#F97316` → `#E1E000`. Comparación de opciones en Figma, página "11 · Decisión · Acento-2" (elegida A · Tono +35°).
+  La escala de 6 pasos del popover (p. ej. `#EDE9FF` → `#3B2394` para `#7C5CFF`) es solo de visualización y sigue el componente "Popover · Tono personalizado" de Figma.
 - Proporción 60 · 30 · 10: fondo · superficies y texto · acento.
 
 ## 2. Tipografía

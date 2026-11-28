@@ -1,7 +1,35 @@
+/*
+ * Variants for the rendered color scheme, including the manual override.
+ * Usage: scheme-dark:block, scheme-light:hidden.
+ */
+@custom-variant scheme-dark {
+  :root:has(> head > meta[name='color-scheme'][content='dark']) & {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not(:has(> head > meta[name='color-scheme'][content='light'])) & {
+      @slot;
+    }
+  }
+}
+
+@custom-variant scheme-light {
+  :root:has(> head > meta[name='color-scheme'][content='light']) & {
+    @slot;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root:not(:has(> head > meta[name='color-scheme'][content='dark'])) & {
+      @slot;
+    }
+  }
+}
+
 @layer base {
   /*
    * Color scheme: follows the system by default.
-   * The theme bar overrides it through <meta name="color-scheme"> (see index.html),
+   * The theme bar overrides it through <meta name="color-scheme"> (see src/theme/theme-script.ts),
    * which is mapped back to the CSS property here.
    */
   :root {
@@ -14,6 +42,11 @@
 
     &:has(> head > meta[name='color-scheme'][content='light']) {
       color-scheme: light;
+    }
+
+    /* No page scroll behind a modal dialog (menu, theme sheet). */
+    &:has(dialog:modal) {
+      overflow: hidden;
     }
   }
 
@@ -38,5 +71,145 @@
 
   .polpo-typography.code-family {
     font-family: var(--font-code);
+  }
+}
+
+@layer components {
+  /* Extends the clickable area to at least 44 × 44 px without changing the visual size. */
+  .touch-target {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-start: 50%;
+      inline-size: max(100%, 2.75rem);
+      block-size: max(100%, 2.75rem);
+      translate: -50% -50%;
+    }
+  }
+
+  /* Full-screen and bottom-sheet dialogs: fade / slide in, opacity only with reduced motion. */
+  .overlay-dialog {
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    opacity: 1;
+    translate: 0 0;
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      translate var(--duration-base) var(--ease-out),
+      display var(--duration-base),
+      overlay var(--duration-base);
+    transition-behavior: allow-discrete;
+
+    &:not([open]) {
+      opacity: 0;
+    }
+
+    &::backdrop {
+      background: rgb(0 0 0 / 0%);
+      transition:
+        background var(--duration-base) var(--ease-out),
+        display var(--duration-base),
+        overlay var(--duration-base);
+      transition-behavior: allow-discrete;
+    }
+
+    &[open]::backdrop {
+      background: rgb(0 0 0 / 55%);
+    }
+
+    @starting-style {
+      &[open] {
+        opacity: 0;
+      }
+
+      &[open]::backdrop {
+        background: rgb(0 0 0 / 0%);
+      }
+    }
+
+    &.is-sheet {
+      inset-block: auto 0;
+
+      &:not([open]) {
+        translate: 0 100%;
+      }
+
+      @starting-style {
+        &[open] {
+          translate: 0 100%;
+        }
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      &.is-sheet:not([open]) {
+        translate: 0 0;
+      }
+
+      @starting-style {
+        &.is-sheet[open] {
+          translate: 0 0;
+        }
+      }
+    }
+  }
+
+  /* Hue slider: native range with a rainbow track. */
+  .hue-slider {
+    appearance: none;
+    block-size: 0.75rem;
+    inline-size: 100%;
+    border-radius: var(--radius-pill);
+    background: linear-gradient(
+      to right,
+      hsl(0 100% 62%),
+      hsl(60 100% 62%),
+      hsl(120 100% 62%),
+      hsl(180 100% 62%),
+      hsl(240 100% 62%),
+      hsl(300 100% 62%),
+      hsl(360 100% 62%)
+    );
+    cursor: pointer;
+
+    &::-webkit-slider-thumb {
+      appearance: none;
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      border: 2px solid var(--color-background);
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
+    }
+
+    &::-moz-range-thumb {
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      border: 2px solid var(--color-background);
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgb(0 0 0 / 40%);
+    }
+  }
+
+  /* Custom tone popover: anchored next to its trigger when CSS anchor positioning is available. */
+  .tone-popover {
+    position: fixed;
+    inset: auto var(--page-gutter) var(--page-gutter) auto;
+    margin: 0;
+
+    @supports (position-area: left) {
+      inset: auto;
+      position-area: left;
+      position-try-fallbacks: flip-inline, top, bottom;
+      margin-inline-end: 0.75rem;
+    }
   }
 }

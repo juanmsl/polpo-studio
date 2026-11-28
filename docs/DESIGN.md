@@ -8,9 +8,15 @@
 - **Logo en la navegación: opción 2** — [P]OLPO studio: el isotipo reemplaza la primera letra, a 1.2× la altura de las mayúsculas, apoyado en la línea base. Componente "Logo · Navegación" (Oscuro / Claro). El pie de página conserva POLPO completo en contorno.
 - Idioma del sitio: **español principal**, con selector ES / EN. **Los textos en inglés se definen en el código.**
 - Navegación: logo [P]OLPO studio · Estudio, Servicios, Proyectos, Proceso, Contacto · ES/EN · Iniciar proyecto.
+- **Selector de idioma (opción A, página 12 de Figma):**
+  - Escritorio: "ES / EN" son dos enlaces; el idioma actual va resaltado (relleno acento 18 % + texto acento-suave).
+  - Móvil y tablet: una píldora junto al botón de menú que **muestra el idioma actual** ("ES" en español, "EN" en inglés); al tocarla cambia al otro idioma. En el menú abierto siguen los chips Español / English.
+  - Cambiar de idioma lleva a la **página equivalente** en el otro idioma (no al inicio) y la elección se recuerda.
+  - Accesibilidad: el nombre accesible de la píldora dice el idioma actual y la acción (p. ej. "Idioma: Español. Cambiar a English"); `lang`/`hreflang` correctos en los enlaces.
 - Tipografía: **Sora + JetBrains Mono**.
 - Color: **violeta por defecto**, **lima como segunda paleta** (además Coral, Cian, Ámbar y tono personalizado).
 - **Barra de tema:** vertical en el lateral derecho, centrada — toggle claro/oscuro, 5 paletas, tono personalizado (tono, saturación, HEX, escala generada) y selector de líneas de fondo (Campo / Núcleo). En móvil y tablet: botón flotante que abre una hoja.
+- **Tono personalizado:** acento-2 = tono +35°, algo más claro y saturado, con brillo limitado (regla exacta en `SYSTEM-DESIGN.md` › Color). Opción A en Figma, página 11.
 - Fondo de líneas del banner: **al azar en cada visita** entre Campo y Núcleo; el visitante puede cambiarlo.
 - **Loader inicial: opción B · "El núcleo se dibuja".**
 - Aprobados: banner (oscuro y claro), guía visual v1, landing (escritorio oscuro/claro, móvil, tablet), páginas internas, marca y recursos.

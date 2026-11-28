@@ -4,20 +4,9 @@ import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, 
 
 import { getPathLanguage } from './i18n/config';
 import './styles/index.css';
+import { THEME_SCRIPT } from './theme/theme-script';
 
 import type { Route } from './+types/root';
-
-/*
- * Applies stored visitor preferences before first paint to avoid a flash of the wrong theme.
- * Keys: polpo:color-scheme ("light" | "dark"; absent = follow system), polpo:palette.
- */
-const THEME_SCRIPT = `(function () {
-  try {
-    document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('polpo:color-scheme') || 'light dark';
-    var palette = localStorage.getItem('polpo:palette');
-    if (palette) document.documentElement.dataset.palette = palette;
-  } catch (error) {}
-})();`;
 
 export const Layout = ({ children }: { children: React.ReactNode }) => {
   const { pathname } = useLocation();
