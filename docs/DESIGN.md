@@ -1,0 +1,57 @@
+# Polpo — Registro de decisiones de diseño
+
+Última actualización: 28 de noviembre de 2026.
+
+## Decididas
+- Nombre comercial: **Polpo Studio**. Identidad visual principal (logotipo): **POLPO**. Frases como "Made by Polpo" o "Build with Polpo" forman parte del sistema verbal.
+- **Isotipo: opción C · P de líneas.** El dueño ajustó a mano su componente principal ("Isotipo" › "Opción=P de líneas", página 08 de Figma): no modificarlo sin pedirlo; exportar desde Figma.
+- **Logo en la navegación: opción 2** — [P]OLPO studio: el isotipo reemplaza la primera letra, a 1.2× la altura de las mayúsculas, apoyado en la línea base. Componente "Logo · Navegación" (Oscuro / Claro). El pie de página conserva POLPO completo en contorno.
+- Idioma del sitio: **español principal**, con selector ES / EN. **Los textos en inglés se definen en el código.**
+- Navegación: logo [P]OLPO studio · Estudio, Servicios, Proyectos, Proceso, Contacto · ES/EN · Iniciar proyecto.
+- Tipografía: **Sora + JetBrains Mono**.
+- Color: **violeta por defecto**, **lima como segunda paleta** (además Coral, Cian, Ámbar y tono personalizado).
+- **Barra de tema:** vertical en el lateral derecho, centrada — toggle claro/oscuro, 5 paletas, tono personalizado (tono, saturación, HEX, escala generada) y selector de líneas de fondo (Campo / Núcleo). En móvil y tablet: botón flotante que abre una hoja.
+- Fondo de líneas del banner: **al azar en cada visita** entre Campo y Núcleo; el visitante puede cambiarlo.
+- **Loader inicial: opción B · "El núcleo se dibuja".**
+- Aprobados: banner (oscuro y claro), guía visual v1, landing (escritorio oscuro/claro, móvil, tablet), páginas internas, marca y recursos.
+- 404: "Buscamos hasta debajo de cada línea… y nada." Evitar la palabra "brazos" en mensajes de error; preferir frases divertidas.
+- **Contenido real** (proyectos, contacto, redes, dominio, equipo, razón social/NIT) lo define el dueño después; mientras tanto, datos de ejemplo (Tostadora Andina / Ruta / Atlas, hola@polpo.studio, +57 300 000 0000).
+- **Tecnologías:** React 19, TypeScript, Vite, pnpm, Tailwind 4, Polpo, react-i18next, React Router 8 (ver CLAUDE.md).
+
+## Banner principal
+- Texto: "Hagamos real tu próxima idea." + "~/polpo-studio ● disponible para nuevos proyectos".
+- **Terminal** donde se escribe la idea (`$ polpo iniciar --idea "…"` + Enter) y **chips de sugerencia** que la autocompletan; Enter abre el formulario de proyecto prellenado.
+- **Marquesina de servicios** al pie, en movimiento horizontal (pausa al pasar el cursor).
+- Fondos: **Campo** (líneas verticales que se curvan alrededor del cursor) y **Núcleo** (organismo de contornos, sin etiquetas). Transición entre ellos: las líneas rectas se curvan y se cierran (1200 ms).
+
+## Landing (orden)
+00 Banner · 01 Servicios · 02 Proyectos · 03 Proceso · 04 Estudio · 05 Contacto · 06 Pie de página.
+- Servicios: franja de transición (las líneas del banner se agrupan en 8 hebras) + lista de 8 servicios; al pasar el cursor la fila se abre (acordeón) con descripción, etiquetas, botones y su "brazo" de líneas.
+- Proyectos: filtros + 1 destacado + 2; casos de ejemplo.
+- Proceso: Descubrir 1–2 sem · Diseñar 2–4 sem · Construir 4–8 sem · Lanzar y evolucionar (continuo); línea que avanza con el scroll; adelanto del espacio de clientes (próximamente).
+- Estudio: título "Tu aliado creativo y tecnológico." + subtítulo + 3 principios.
+- Contacto: formulario "completa la frase" + contacto directo.
+
+## Páginas internas
+- Servicio (detalle), Caso de proyecto (ejemplo), Proyectos (listado), Servicios (listado + combinaciones frecuentes), Estudio, Contacto, Política de tratamiento de datos, Términos de uso.
+- Formulario de contacto con estados: Normal, Error, Enviando, Enviado ("¡Idea recibida, …!").
+- Aviso de cookies: Aceptar / Solo necesarias / Configurar, abajo a la izquierda.
+- Legales: **texto de referencia, debe revisarlo un abogado** (Ley 1581 de 2012).
+
+## Marca y recursos
+- Logos: Horizontal, Apilado, Palabra, Navegación. Espacio de respeto = altura de la O; mínimo 96 px (logo) / 16 px (isotipo).
+- Iconos de app con exportación configurada en Figma: favicon 16/32/48 + favicon.svg, apple-touch-icon 180, PWA 192/512, maskable 512 (zona segura 80 %), variantes clara y sobre acento, avatar de redes 400.
+- 30 iconos de interfaz ("icono/…") de 24 px, trazo 1.6 px.
+- Imágenes OG 1200×630: inicio, servicio, caso, genérica y variante clara.
+- Errores: 404 (escritorio y móvil) y 500 ("Algo se enredó de nuestro lado.").
+
+## Loader inicial · opción B
+- Solo en la primera visita. Duración real: 1,2 s de carga + 0,7 s en "listo" + 0,45 s de salida.
+- Progreso = 36 contornos del Núcleo que se trazan en orden (el anillo en curso, parcial). Número en el centro; debajo "Preparando las líneas…".
+- Degradado cónico acento-profundo → acento → acento-2 que gira (~1 vuelta cada 5,7 s). Opacidad de anillos de 35 % a 100 %.
+- Final: ✓ en el centro, el núcleo "respira" (+6 %) y se expande ×3,4 mientras se desvanece.
+- Reducir movimiento: solo un fundido del logo.
+
+## Pendiente
+- Contenido real (lo define el dueño) y revisión legal.
+- Desarrollo: tecnologías, animaciones reales, textos en inglés, alcance del espacio de clientes.

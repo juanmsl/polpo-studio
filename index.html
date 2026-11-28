@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      /*
+       * Applies stored visitor preferences before first paint to avoid a flash of the wrong theme.
+       * Keys: polpo:color-scheme ("light" | "dark"; absent = follow system), polpo:palette.
+       */
+      (function () {
+        var root = document.documentElement;
+        root.lang = location.pathname.split('/')[1] === 'en' ? 'en' : 'es';
+        try {
+          document.querySelector('meta[name="color-scheme"]').content =
+            localStorage.getItem('polpo:color-scheme') || 'light dark';
+          var palette = localStorage.getItem('polpo:palette');
+          if (palette) root.dataset.palette = palette;
+        } catch (error) {}
+      })();
+    </script>
+    <title>Polpo Studio</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

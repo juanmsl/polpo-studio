@@ -1,0 +1,41 @@
+@layer base {
+  /*
+   * Color scheme: follows the system by default.
+   * The theme bar overrides it through <meta name="color-scheme"> (see index.html),
+   * which is mapped back to the CSS property here.
+   */
+  :root {
+    color-scheme: light dark;
+    font-size-adjust: from-font;
+
+    &:has(> head > meta[name='color-scheme'][content='dark']) {
+      color-scheme: dark;
+    }
+
+    &:has(> head > meta[name='color-scheme'][content='light']) {
+      color-scheme: light;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-soft);
+    outline-offset: 2px;
+  }
+
+  /* Typography variants that Polpo does not express through tokens. */
+  .polpo-typography.small {
+    font-family: var(--font-code);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .polpo-typography.code-family {
+    font-family: var(--font-code);
+  }
+}
