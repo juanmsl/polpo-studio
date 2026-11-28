@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-import { LineRenderer, type LinePalette, type Rgb } from './line-renderer';
+import { LineRenderer, type LineMode, type LinePalette, type Rgb } from './line-renderer';
 
 import { isLoaderActive, LOADER_DONE_EVENT } from '@/components/loader/loader-script';
 import { cn } from '@/lib/cn';
@@ -39,13 +39,15 @@ type LineBackgroundProps = {
   className?: string;
   /** "Fundido lectura": fade so lines don't compete with the copy (see .reading-fade). */
   readingFade?: boolean;
+  /** Fixed illustration; by default it follows the background chosen in the theme bar. */
+  mode?: LineMode;
 };
 
 /**
  * Campo / Núcleo line illustration (decorative). Follows the active palette, color scheme and the
  * background chosen in the theme bar; pauses offscreen and respects reduced motion.
  */
-export const LineBackground = ({ className, readingFade = true }: LineBackgroundProps) => {
+export const LineBackground = ({ className, readingFade = true, mode }: LineBackgroundProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const probeRef = useRef<HTMLSpanElement>(null);
@@ -147,11 +149,11 @@ export const LineBackground = ({ className, readingFade = true }: LineBackground
   useEffect(() => {
     const renderer = rendererRef.current;
 
-    if (!renderer || !theme.background) {
+    const background = mode ?? theme.background;
+
+    if (!renderer || !background) {
       return;
     }
-
-    const background = theme.background;
 
     if (hasDrawn.current) {
       renderer.setMode(background);
@@ -175,7 +177,7 @@ export const LineBackground = ({ className, readingFade = true }: LineBackground
     window.addEventListener(LOADER_DONE_EVENT, draw, { once: true });
 
     return () => window.removeEventListener(LOADER_DONE_EVENT, draw);
-  }, [theme.background]);
+  }, [mode, theme.background]);
 
   return (
     <div

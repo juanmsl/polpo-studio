@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
 import { HeroBanner } from '@/components/hero/hero-banner';
+import { ContactSection } from '@/components/sections/contact-section';
 import { ProcessSection } from '@/components/sections/process-section';
 import { ProjectsSection } from '@/components/sections/projects-section';
 import { ServicesSection } from '@/components/sections/services-section';
@@ -25,6 +26,7 @@ const HomePage = () => {
         <ProjectsSection />
         <ProcessSection />
         <StudioSection />
+        <ContactSection />
       </main>
     </>
   );
