@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/styles/base.css"
+        ],
+        "createdAt": "2026-11-28T22:51:04.138Z",
+        "reason": "user confirmed: 'idea.' headline gradient chosen as option A (Figma page 13), documented in docs/DESIGN.md › Banner"
+      }
+    ]
+  }
+}

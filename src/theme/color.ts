@@ -92,6 +92,7 @@ export const relativeLuminance = (hex: string) => {
 
 export type CustomPalette = {
   accent: string;
+  gradientEndLight: string;
   accent2: string;
   accentSoft: string;
   accentDeep: string;
@@ -113,16 +114,40 @@ const deriveAccent2 = ({ h, s, l }: Hsl) => {
   return hex;
 };
 
+const LIGHT_BACKGROUND = '#f6f4fb';
+
+const contrastRatio = (a: string, b: string) => {
+  const [lighter, darker] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x);
+
+  return (lighter + 0.05) / (darker + 0.05);
+};
+
+/** Light-mode end of the headline gradient: accent-2/accent-deep 50/50, darkened (×0.97) to reach 3:1. */
+const deriveGradientEndLight = (accent2: string, accentDeep: string) => {
+  const a = hexToRgb(accent2);
+  const b = hexToRgb(accentDeep);
+  let rgb = a.map((channel, index) => (channel + b[index]) / 2) as Rgb;
+
+  while (contrastRatio(rgbToHex(rgb), LIGHT_BACKGROUND) < 3 && rgb.some(channel => channel > 1)) {
+    rgb = rgb.map(channel => channel * 0.97) as Rgb;
+  }
+
+  return rgbToHex(rgb);
+};
+
 /** Derives the palette tokens from the chosen tone. */
 export const derivePalette = (input: string): CustomPalette => {
   const accent = normalizeHex(input) ?? '#8b5cf6';
   const hsl = hexToHsl(accent);
+  const accent2 = deriveAccent2(hsl);
+  const accentDeep = hslToHex({ ...hsl, l: hsl.l - 12 });
 
   return {
     accent,
-    accent2: deriveAccent2(hsl),
+    accent2,
+    gradientEndLight: deriveGradientEndLight(accent2, accentDeep),
     accentSoft: hslToHex({ ...hsl, l: 82 }),
-    accentDeep: hslToHex({ ...hsl, l: hsl.l - 12 }),
+    accentDeep,
     lineDeep: hslToHex({ h: hsl.h - 15, s: hsl.s, l: Math.max(30, hsl.l - 12) }),
     onAccent: relativeLuminance(accent) > 0.45 ? '#050505' : '#ffffff',
   };

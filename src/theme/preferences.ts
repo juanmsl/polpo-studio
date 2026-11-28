@@ -34,6 +34,7 @@ const SERVER_STATE: ThemeState = {
 const CUSTOM_PROPERTIES: Record<keyof CustomPalette, string> = {
   accent: 'accent',
   accent2: 'accent-2',
+  gradientEndLight: 'gradient-end-light',
   accentSoft: 'accent-soft',
   accentDeep: 'accent-deep',
   onAccent: 'on-accent',

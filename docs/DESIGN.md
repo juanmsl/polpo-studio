@@ -26,6 +26,11 @@
 
 ## Banner principal
 - Texto: "Hagamos real tu próxima idea." + "~/polpo-studio ● disponible para nuevos proyectos".
+- **"idea." del titular (opción A, página 13 de Figma):** en **escritorio** lleva un degradado horizontal de tokens, para que funcione con todas las paletas y el tono personalizado (en Figma estaba con violetas fijos; queda reemplazado). En **tablet y móvil**, acento-texto sólido.
+  - Oscuro: `acento-suave` → `acento-2` mezclado 35 % hacia blanco.
+  - Claro: `acento-profundo` → mezcla 50/50 de `acento-2` y `acento-profundo`; si ese color no llega a contraste 3:1 sobre `tema/fondo` claro, oscurecerlo (×0,97 por paso) hasta lograrlo.
+  - Resultados de referencia (claro, final del degradado): Violeta `#B25AF3` · Lima `#3D9C55` · Coral `#DB6F54` · Cian `#228AD4` · Ámbar `#E45E25`.
+  - Implementación: degradado con `background-clip: text` solo sobre la palabra; el color sólido como respaldo.
 - **Terminal** donde se escribe la idea (`$ polpo iniciar --idea "…"` + Enter) y **chips de sugerencia** que la autocompletan; Enter abre el formulario de proyecto prellenado.
 - **Marquesina de servicios** al pie, en movimiento horizontal (pausa al pasar el cursor).
 - Fondos: **Campo** (líneas verticales que se curvan alrededor del cursor) y **Núcleo** (organismo de contornos, sin etiquetas). Transición entre ellos: las líneas rectas se curvan y se cierran (1200 ms).
