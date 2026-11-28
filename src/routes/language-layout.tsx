@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { I18nextProvider } from 'react-i18next';
 import { Outlet, useLocation } from 'react-router';
 
+import { SiteFooter } from '../components/site-footer/site-footer';
 import { SiteHeader } from '../components/site-header/site-header';
 import { ThemeControls } from '../components/theme/theme-controls';
 import { i18nInstances } from '../i18n';
@@ -21,6 +22,7 @@ const LanguageLayout = () => {
     <I18nextProvider i18n={i18nInstances[language]}>
       <SiteHeader />
       <Outlet />
+      <SiteFooter />
       <ThemeControls />
     </I18nextProvider>
   );

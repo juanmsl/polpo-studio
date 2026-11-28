@@ -282,6 +282,22 @@
     width: 0 !important;
   }
 
+  /* Footer: POLPO in outline (accent stroke), as wide as the content. */
+  .footer-wordmark {
+    font-size: min(26vw, 19.875rem);
+    /*
+     * The variable font has overlapping contours: a 2 px stroke painted under a background-colored fill
+     * shows only the outer 1 px outline, without the inner overlaps.
+     */
+    color: var(--color-background);
+    -webkit-text-stroke: 2px var(--color-accent-ui);
+    paint-order: stroke fill;
+
+    @media (forced-colors: active) {
+      color: CanvasText;
+    }
+  }
+
   /* Accordion panels fade in when opened. */
   .service-panel:not([hidden]) {
     animation: fade-in var(--duration-base) var(--ease-out);
