@@ -272,6 +272,31 @@ export const es = {
       ],
     },
   },
+  studioSection: {
+    id: 'estudio',
+    label: '04 — Estudio',
+    titleStart: 'Tu aliado ',
+    titleAccent: 'creativo y tecnológico',
+    titleEnd: '.',
+    manifesto:
+      'No somos una agencia tradicional: somos un estudio donde las ideas encuentran los brazos para hacerse reales.',
+    origin:
+      'Polpo nace de “pulpo” en italiano: un animal inteligente, curioso y capaz de hacer muchas cosas a la vez. Así trabajamos: estrategia, diseño y desarrollo conectados por una misma visión.',
+    principles: [
+      {
+        title: 'Cada proyecto es único',
+        description: 'No usamos plantillas: empezamos por entender tu negocio y a las personas que lo usan.',
+      },
+      {
+        title: 'Estrategia, creatividad y técnica',
+        description: 'Pensamos, diseñamos y construimos en el mismo equipo. Sin teléfonos rotos entre áreas.',
+      },
+      {
+        title: 'Productos que evolucionan',
+        description: 'No entregamos y desaparecemos: medimos, aprendemos y mejoramos contigo después del lanzamiento.',
+      },
+    ],
+  },
   loader: {
     preparing: 'Preparando las líneas…',
     ready: 'Listo',

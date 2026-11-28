@@ -273,6 +273,30 @@ export const en: Translation = {
       ],
     },
   },
+  studioSection: {
+    id: 'studio',
+    label: '04 — Studio',
+    titleStart: 'Your ',
+    titleAccent: 'creative and technology',
+    titleEnd: ' partner.',
+    manifesto: 'We are not a traditional agency: we are a studio where ideas find the arms to become real.',
+    origin:
+      'Polpo comes from “octopus” in Italian: an intelligent, curious animal that can do many things at once. That’s how we work: strategy, design and development connected by one vision.',
+    principles: [
+      {
+        title: 'Every project is unique',
+        description: 'No templates: we start by understanding your business and the people who use it.',
+      },
+      {
+        title: 'Strategy, creativity and technique',
+        description: 'We think, design and build in the same team. No broken telephone between areas.',
+      },
+      {
+        title: 'Products that evolve',
+        description: 'We don’t deliver and disappear: we measure, learn and improve with you after launch.',
+      },
+    ],
+  },
   loader: {
     preparing: 'Preparing the lines…',
     ready: 'Ready',
