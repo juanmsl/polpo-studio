@@ -115,10 +115,22 @@ export type FieldLine = {
 };
 
 /** Vertical lines bending around the lens. `samples` points per line, top to bottom. */
-export const fieldLines = (frame: Frame, lens: Point, samples: number): Array<FieldLine> => {
+/** The 8 strand points (one per service), 160 px apart in the 1440 px design, as a fraction of the width. */
+export const STRAND_POINTS = Array.from({ length: 8 }, (_, index) => (160 + index * 160) / 1440);
+
+/** Part of the way the strands converge by the bottom of the banner (the Servicios band does the rest). */
+export const BANNER_GATHER = 0.5;
+
+/**
+ * Campo lines. `gather` (0–1, scroll) fades the lens out and bends the lower part of the lines towards the
+ * 8 strand points, so the banner flows into the Servicios strands band.
+ */
+export const fieldLines = (frame: Frame, lens: Point, samples: number, gather = 0): Array<FieldLine> => {
   const spacing = frame.layout.spacing * frame.scale;
   const sigma = FIELD.sigma * frame.unit * frame.scale;
-  const push = FIELD.push * frame.unit * frame.scale;
+  const push = FIELD.push * frame.unit * frame.scale * (1 - gather);
+  const gatherStart = frame.height * (1 - 0.65 * gather);
+  const strandXs = STRAND_POINTS.map(point => point * frame.width);
   const top = -20 * frame.scale;
   const bottom = frame.height + 20 * frame.scale;
   const lines: Array<FieldLine> = [];
@@ -134,11 +146,20 @@ export const fieldLines = (frame: Frame, lens: Point, samples: number): Array<Fi
       const distance = Math.hypot(dx, dy) || 1;
       const influence = Math.exp(-(distance * distance) / (2 * sigma * sigma));
 
-      closeness = Math.max(closeness, influence);
-      points.push([
-        x + (dx / distance) * push * influence,
-        y + (dy / distance) * push * influence * FIELD.verticalPush,
-      ]);
+      closeness = Math.max(closeness, influence * (1 - gather));
+
+      let pointX = x + (dx / distance) * push * influence;
+
+      if (gather > 0 && y > gatherStart) {
+        const target = strandXs.reduce((closest, point) =>
+          Math.abs(point - x) < Math.abs(closest - x) ? point : closest,
+        );
+        const e = smoothstep(Math.min(1, (y - gatherStart) / Math.max(1, frame.height - gatherStart)));
+
+        pointX += (target - pointX) * e * BANNER_GATHER * gather;
+      }
+
+      points.push([pointX, y + (dy / distance) * push * influence * FIELD.verticalPush]);
     }
 
     lines.push({ x, points, closeness });

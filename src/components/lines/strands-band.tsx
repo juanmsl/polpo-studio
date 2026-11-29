@@ -1,13 +1,14 @@
 import { useMemo } from 'react';
 
-import { smoothstep } from './geometry';
+import { BANNER_GATHER, smoothstep } from './geometry';
 
 import { useReveal } from '@/hooks/use-reveal';
 import { cn } from '@/lib/cn';
 
 /*
  * "Hebras" (docs/LINE-ILLUSTRATIONS.md › 4): the Campo lines converge into 8 points (one per service),
- * 160 px apart, over 170 px of height, with e = t²(3 − 2t). Draws in when it enters the viewport.
+ * 160 px apart, over 170 px of height, with e = t²(3 − 2t). The banner already gathers them halfway
+ * (BANNER_GATHER) while it is pinned, so the band starts from there. Draws in when it enters the viewport.
  */
 const WIDTH = 1440;
 const HEIGHT = 180;
@@ -20,12 +21,13 @@ const strandPaths = () => {
 
   for (let x = -SPACING; x <= WIDTH + SPACING; x += SPACING) {
     const target = POINTS.reduce((closest, point) => (Math.abs(point - x) < Math.abs(closest - x) ? point : closest));
+    const start = x + (target - x) * BANNER_GATHER;
     let d = '';
 
     for (let y = 0; y <= CONVERGE; y += 5) {
       const e = smoothstep(y / CONVERGE);
 
-      d += `${y === 0 ? 'M' : 'L'}${(x + (target - x) * e).toFixed(1)} ${y}`;
+      d += `${y === 0 ? 'M' : 'L'}${(start + (target - start) * e).toFixed(1)} ${y}`;
     }
 
     paths.push(d);

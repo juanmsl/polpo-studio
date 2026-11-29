@@ -41,13 +41,15 @@ type LineBackgroundProps = {
   readingFade?: boolean;
   /** Fixed illustration; by default it follows the background chosen in the theme bar. */
   mode?: LineMode;
+  /** Scroll-driven gathering of the lines into the 8 strands (0–1), read every frame. */
+  gather?: () => number;
 };
 
 /**
  * Campo / Núcleo line illustration (decorative). Follows the active palette, color scheme and the
  * background chosen in the theme bar; pauses offscreen and respects reduced motion.
  */
-export const LineBackground = ({ className, readingFade = true, mode }: LineBackgroundProps) => {
+export const LineBackground = ({ className, readingFade = true, mode, gather }: LineBackgroundProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const probeRef = useRef<HTMLSpanElement>(null);
@@ -130,6 +132,10 @@ export const LineBackground = ({ className, readingFade = true, mode }: LineBack
       document.documentElement.removeEventListener('pointerleave', onPointerLeave);
     };
   }, []);
+
+  useEffect(() => {
+    rendererRef.current?.setGatherSource(gather ?? null);
+  }, [gather]);
 
   // Colors follow the palette and the rendered color scheme.
   useEffect(() => {

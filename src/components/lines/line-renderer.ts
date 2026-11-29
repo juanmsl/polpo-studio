@@ -88,6 +88,7 @@ export class LineRenderer {
   private running = false;
   private rafId = 0;
   private lastTime = 0;
+  private gatherSource: (() => number) | null = null;
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     const context = canvas.getContext('2d');
@@ -155,6 +156,15 @@ export class LineRenderer {
     if (point) {
       this.requestRender();
     }
+  }
+
+  /** Scroll-driven gathering of the Campo lines into the 8 strands (banner pinned). */
+  setGatherSource(source: (() => number) | null) {
+    this.gatherSource = source;
+  }
+
+  private gather() {
+    return this.reducedMotion || !this.gatherSource ? 0 : Math.min(1, Math.max(0, this.gatherSource()));
   }
 
   setDrift(drift: boolean) {
@@ -314,7 +324,8 @@ export class LineRenderer {
 
     const palette = this.currentPalette(now);
     const time = this.reducedMotion ? 0 : now;
-    const amount = this.coreAmount(now);
+    // While gathering, Núcleo turns into Campo in the first half of the scroll.
+    const amount = this.coreAmount(now) * (1 - Math.min(1, this.gather() * 2));
 
     context.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     context.clearRect(0, 0, frame.width, frame.height);
@@ -325,7 +336,7 @@ export class LineRenderer {
 
     if (amount <= 0) {
       this.drawField(now, palette);
-      this.drawLens(now, palette, 1);
+      this.drawLens(now, palette, 1 - this.gather());
     } else if (amount >= 1) {
       this.drawCore(now, time, palette);
     } else {
@@ -335,7 +346,8 @@ export class LineRenderer {
   }
 
   private drawField(now: number, palette: LinePalette) {
-    const lines = fieldLines(this.frame, this.lens, fieldSamples(this.frame));
+    const gather = this.gather();
+    const lines = fieldLines(this.frame, this.lens, fieldSamples(this.frame), gather);
 
     lines.forEach((line, index) => {
       const progress = this.entranceProgress(now, index, lines.length);
@@ -344,10 +356,23 @@ export class LineRenderer {
         return;
       }
 
+      const color = fieldColor(palette, line.closeness);
+
       this.context.beginPath();
       traceSpline(this.context, line.points, { progress });
-      this.context.strokeStyle = rgba(fieldColor(palette, line.closeness));
-      this.context.lineWidth = 0.6 + line.closeness * 0.7;
+
+      if (gather > 0) {
+        // Gathering: each line fades from its color to the accent towards the bottom, like the strands band.
+        const gradient = this.context.createLinearGradient(0, 0, 0, this.frame.height);
+
+        gradient.addColorStop(0, rgba(color));
+        gradient.addColorStop(1, rgba(mix(color, palette.accent, gather)));
+        this.context.strokeStyle = gradient;
+      } else {
+        this.context.strokeStyle = rgba(color);
+      }
+
+      this.context.lineWidth = 0.6 + line.closeness * 0.7 + 0.2 * gather;
       this.context.stroke();
     });
   }

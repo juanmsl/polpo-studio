@@ -378,6 +378,31 @@
     }
   }
 
+  /*
+   * Banner pinned for one screen (tablet and desktop) while the lines gather into the 8 strands;
+   * the copy fades out as they do. Not pinned on mobile or with reduced motion.
+   */
+  .hero-sticky {
+    position: relative;
+  }
+
+  @media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
+    .hero-pin {
+      height: 200dvh;
+    }
+
+    .hero-sticky {
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+    }
+
+    .hero-content {
+      opacity: calc(1 - clamp(0, (var(--gather, 0) - 0.1) * 2.5, 1));
+      translate: 0 calc(var(--gather, 0) * -3rem);
+    }
+  }
+
   /* Headline: words appear one by one on load. Reduced motion: fade only. */
   .word-reveal {
     display: inline-block;
