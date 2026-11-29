@@ -211,8 +211,6 @@
   }
 
   :root[data-loader] {
-    overflow: hidden;
-
     .site-loader {
       display: block;
       animation: loader-failsafe var(--duration-base) 5s forwards;
@@ -471,4 +469,14 @@
       margin-inline-end: 0.75rem;
     }
   }
+}
+
+/*
+ * While the initial loader shows, only the loader is on screen: no scrollbar and no scrolling underneath.
+ * Unlayered and !important so inline overflow styles (e.g. from modal scroll locks) can't override it.
+ */
+:root[data-loader],
+:root[data-loader] body {
+  overflow: hidden !important;
+  overscroll-behavior: none;
 }
