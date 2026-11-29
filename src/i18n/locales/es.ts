@@ -302,6 +302,18 @@ export const es = {
   },
   contactSection: {
     id: 'contacto',
+    pageLabel: 'Contacto',
+    pageIntro: 'Cuéntanos qué quieres construir. Te respondemos en menos de 24 horas con los siguientes pasos.',
+    pageTitle: 'Contacto — Polpo Studio',
+    pageDescription: 'Cuéntanos tu idea: te respondemos en menos de 24 horas con los siguientes pasos.',
+    next: {
+      title: '¿Qué pasa después?',
+      steps: [
+        'Te escribimos en menos de 24 horas.',
+        'Hablamos 20 minutos sobre tu idea.',
+        'Recibes una propuesta con precio cerrado por etapas.',
+      ],
+    },
     label: '05 — Contacto',
     titleStart: '¿Tienes una idea?',
     titleAccent: 'Hagámosla real.',

@@ -85,8 +85,14 @@ const SentenceSelect = ({
   </span>
 );
 
-/** 05 · Contacto: "complete the sentence" form and direct contact. */
-export const ContactSection = () => {
+type ContactSectionProps = {
+  /** "section": 05 · Contacto on the landing. "page": the contact page (h1, intro and next steps). */
+  variant?: 'section' | 'page';
+};
+
+/** 05 · Contacto: "complete the sentence" form and direct contact. Also the body of the contact page. */
+export const ContactSection = ({ variant = 'section' }: ContactSectionProps) => {
+  const isPage = variant === 'page';
   const { t, i18n } = useTranslation();
   const { language } = useLanguage();
   const titleId = useId();
@@ -157,17 +163,36 @@ export const ContactSection = () => {
     <section
       id={sectionId}
       aria-labelledby={titleId}
-      className='relative isolate scroll-mt-20 overflow-hidden px-(--page-gutter) pt-[4.5rem] pb-20 lg:px-24 lg:pt-[7.5rem] lg:pb-36'
+      className={cn(
+        'relative isolate scroll-mt-20 overflow-hidden px-(--page-gutter) pb-20 lg:px-24 lg:pb-36',
+        isPage ? 'pt-28 lg:pt-40' : 'pt-[4.5rem] lg:pt-[7.5rem]',
+      )}
     >
-      <LineBackground mode='field' className='-z-10 hidden opacity-55 lg:block' />
+      {isPage ? (
+        <div aria-hidden className='absolute inset-x-0 top-0 -z-10 hidden h-[26rem] lg:block'>
+          <LineBackground mode='field' className='opacity-80' />
+        </div>
+      ) : (
+        <LineBackground mode='field' className='-z-10 hidden opacity-55 lg:block' />
+      )}
 
       <div ref={ref} data-reveal>
         <div className='reveal flex flex-col gap-4' style={revealIndex(0)}>
-          <SectionLabel>{t('contactSection.label')}</SectionLabel>
-          <Typography variant='hero' as='h2' id={titleId} noPadding className='m-0'>
+          <SectionLabel>{isPage ? t('contactSection.pageLabel') : t('contactSection.label')}</SectionLabel>
+          <Typography variant='hero' as={isPage ? 'h1' : 'h2'} id={titleId} noPadding className='m-0'>
             <span className='block'>{t('contactSection.titleStart')}</span>
             <span className='block text-accent-text'>{t('contactSection.titleAccent')}</span>
           </Typography>
+          {isPage && (
+            <Typography
+              variant='body'
+              as='p'
+              noPadding
+              className='m-0 max-w-[30rem] text-foreground-soft lg:text-[length:var(--text-header4)] lg:leading-(--text-header4--line-height)'
+            >
+              {t('contactSection.pageIntro')}
+            </Typography>
+          )}
         </div>
 
         <div className='mt-8 flex flex-col gap-12 lg:mt-16 lg:flex-row lg:items-start'>
@@ -373,7 +398,7 @@ export const ContactSection = () => {
                   </p>
                 </div>
 
-                <div className='hidden flex-wrap items-center gap-2 pt-1 lg:flex'>
+                <div className={cn('hidden flex-wrap items-center gap-2 pt-1', !isPage && 'lg:flex')}>
                   <span className='font-code text-small leading-4 tracking-[0.06em] text-foreground-soft'>
                     {t('contactSection.form.optionsLabel')}
                   </span>
@@ -438,6 +463,26 @@ export const ContactSection = () => {
               {t('contactSection.direct.call')}
               <span aria-hidden>→</span>
             </a>
+            {isPage && (
+              <div className='flex flex-col gap-3 rounded-lg border border-border bg-surface px-5 py-5'>
+                <p className='m-0 font-code text-small leading-4 tracking-[0.06em] text-accent-text uppercase'>
+                  {t('contactSection.next.title')}
+                </p>
+                <ol className='flex flex-col gap-3'>
+                  {t('contactSection.next.steps', { returnObjects: true }).map((step, index) => (
+                    <li key={step} className='flex items-center gap-3 text-label leading-[1.375rem]'>
+                      <span
+                        aria-hidden
+                        className='flex size-6 shrink-0 items-center justify-center rounded-pill border border-accent-ui/70 font-code text-[0.6875rem] text-accent-text'
+                      >
+                        {index + 1}
+                      </span>
+                      {step}
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            )}
             <p className='m-0 flex items-center gap-2.5 font-code text-small leading-4 tracking-[0.06em] text-accent-text'>
               <span aria-hidden className='size-2 rounded-pill bg-accent-ui' />
               {t('contactSection.direct.available')}

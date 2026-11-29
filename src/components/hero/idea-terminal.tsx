@@ -8,7 +8,7 @@ import { useLanguage } from '@/hooks/use-language';
 import { cn } from '@/lib/cn';
 import { getPath } from '@/routes/paths';
 
-/** "$ polpo iniciar --idea" terminal: a real field; Enter takes the idea to the contact form, prefilled. */
+/** "$ polpo iniciar --idea" terminal: a real field; Enter opens the contact page with the idea prefilled. */
 export const IdeaTerminal = () => {
   const { t } = useTranslation();
   const { language } = useLanguage();
@@ -30,11 +30,7 @@ export const IdeaTerminal = () => {
       return;
     }
 
-    navigate({
-      pathname: getPath('home', language),
-      search: `?${new URLSearchParams({ idea: value })}`,
-      hash: `#${t('contactSection.id')}`,
-    });
+    navigate(`${getPath('contact', language)}?${new URLSearchParams({ idea: value })}`);
   };
 
   return (

@@ -302,6 +302,18 @@ export const en: Translation = {
   },
   contactSection: {
     id: 'contact',
+    pageLabel: 'Contact',
+    pageIntro: 'Tell us what you want to build. We’ll reply within 24 hours with the next steps.',
+    pageTitle: 'Contact — Polpo Studio',
+    pageDescription: 'Tell us your idea: we’ll reply within 24 hours with the next steps.',
+    next: {
+      title: 'What happens next?',
+      steps: [
+        'We write to you within 24 hours.',
+        'We talk for 20 minutes about your idea.',
+        'You get a proposal with a fixed price per stage.',
+      ],
+    },
     label: '05 — Contact',
     titleStart: 'Got an idea?',
     titleAccent: 'Let’s make it real.',
