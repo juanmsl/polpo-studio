@@ -1,5 +1,5 @@
 import { Typography } from 'polpo/components';
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { Ribbon } from '@/components/lines/ribbon';
@@ -19,56 +19,108 @@ type Stage = {
   deliverables: Array<string>;
 };
 
-type ClientItem = { name: string; status: 'done' | 'review' | 'progress'; label: string };
+type ClientItem = { name: string };
 
-/* Example data for the client space preview. */
-const CLIENT_PROGRESS = 62;
+type ItemStatus = 'done' | 'review' | 'progress';
 
-const STATUS_ICON: Record<ClientItem['status'], string> = { done: '✓', review: '●', progress: '○' };
+/* Example client space demo: each approval moves the next deliverable to review and the progress forward. */
+const DEMO_PROGRESS = [62, 81, 100];
 
-/** Client space preview (example data): project progress and deliverables. */
-const ClientPanel = () => {
+const STATUS_ICON: Record<ItemStatus, string> = { done: '✓', review: '●', progress: '○' };
+
+// approvals 0: [done, review, progress] · 1: [done, done, review] · 2: all done.
+const statusesFor = (approvals: number): Array<ItemStatus> =>
+  [0, 1, 2].map(index => {
+    if (index <= approvals) {
+      return 'done';
+    }
+
+    return index === approvals + 1 ? 'review' : 'progress';
+  });
+
+type ClientDemo = { approvals: number; approve: () => void; reset: () => void };
+
+const useClientDemo = (): ClientDemo => {
+  const [approvals, setApprovals] = useState(0);
+
+  return {
+    approvals,
+    approve: () => setApprovals(value => Math.min(2, value + 1)),
+    reset: () => setApprovals(0),
+  };
+};
+
+/** Client space preview (example data). "Revisar" approves the deliverable and moves the project forward. */
+const ClientPanel = ({ demo }: { demo: ClientDemo }) => {
   const { t } = useTranslation();
   const items = t('processSection.clients.items', { returnObjects: true }) as Array<ClientItem>;
+  const statuses = statusesFor(demo.approvals);
+  const progress = DEMO_PROGRESS[demo.approvals];
+  const stage = demo.approvals === 2 ? t('processSection.clients.launchStage') : t('processSection.clients.stage');
+  const statusLabel: Record<ItemStatus, string> = {
+    done: t('processSection.clients.approved'),
+    review: t('processSection.clients.toReview'),
+    progress: t('processSection.clients.inProgress'),
+  };
 
   return (
     <figure aria-label={t('processSection.clients.previewLabel')} className='m-0 w-full'>
       <div className='flex flex-col gap-[1.125rem] rounded-lg border border-border bg-surface-2 px-7 pt-6 pb-7'>
         <div className='flex items-start justify-between gap-4'>
           <p className='m-0 text-button leading-5 font-semibold'>{t('processSection.clients.project')}</p>
-          <p className='m-0 font-code text-small leading-4 tracking-[0.06em] whitespace-nowrap text-accent-text uppercase'>
-            {t('processSection.clients.stage')} · {CLIENT_PROGRESS} %
+          <p
+            aria-live='polite'
+            className='m-0 font-code text-small leading-4 tracking-[0.06em] whitespace-nowrap text-accent-text uppercase'
+          >
+            {stage} · {progress} %
           </p>
         </div>
         <div className='h-1.5 overflow-hidden rounded-[6px] bg-line-base'>
-          <div className='client-progress h-full rounded-[6px] bg-accent-ui' style={{ width: `${CLIENT_PROGRESS}%` }} />
+          <div className='client-progress h-full rounded-[6px] bg-accent-ui' style={{ width: `${progress}%` }} />
         </div>
         <ul className='flex flex-col'>
-          {items.map(item => (
-            <li key={item.name} className='flex min-h-[3.75rem] items-center gap-3 border-t border-border py-3'>
-              <span
-                aria-hidden
-                className={cn(
-                  'w-4 font-code text-code',
-                  item.status === 'review' ? 'text-accent-text' : 'text-foreground-soft',
+          {items.map((item, index) => {
+            const status = statuses[index];
+
+            return (
+              <li key={item.name} className='flex min-h-[3.75rem] items-center gap-3 border-t border-border py-3'>
+                <span
+                  aria-hidden
+                  className={cn(
+                    'w-4 font-code text-code',
+                    status === 'review' ? 'text-accent-text' : 'text-foreground-soft',
+                  )}
+                >
+                  {STATUS_ICON[status]}
+                </span>
+                <span className='flex-1 text-body'>{item.name}</span>
+                {status === 'review' ? (
+                  <button
+                    type='button'
+                    onClick={demo.approve}
+                    aria-label={t('processSection.clients.approve', { name: item.name })}
+                    className='rounded-pill bg-accent-ui px-6 py-[0.9375rem] text-button leading-5 font-semibold text-on-accent transition-colors duration-(--duration-fast) hover:bg-accent-2'
+                  >
+                    {t('processSection.clients.review')}
+                  </button>
+                ) : (
+                  <span className='font-code text-small tracking-[0.06em] text-foreground-soft uppercase'>
+                    {statusLabel[status]}
+                  </span>
                 )}
-              >
-                {STATUS_ICON[item.status]}
-              </span>
-              <span className='flex-1 text-body'>{item.name}</span>
-              {item.status === 'review' ? (
-                <span className='rounded-pill bg-accent-ui px-6 py-[0.9375rem] text-button leading-5 font-semibold text-on-accent'>
-                  <span className='sr-only'>{item.label}: </span>
-                  {t('processSection.clients.review')}
-                </span>
-              ) : (
-                <span className='font-code text-small tracking-[0.06em] text-foreground-soft uppercase'>
-                  {item.label}
-                </span>
-              )}
-            </li>
-          ))}
+              </li>
+            );
+          })}
         </ul>
+        {demo.approvals === 2 && (
+          <button
+            type='button'
+            onClick={demo.reset}
+            className='self-start font-code text-small tracking-[0.06em] text-accent-text hover:text-foreground'
+          >
+            ↺ {t('processSection.clients.reset')}
+          </button>
+        )}
       </div>
     </figure>
   );
@@ -83,7 +135,10 @@ export const ProcessSection = () => {
   const clientsRef = useReveal<HTMLDivElement>();
   const { ref: timelineRef, progress } = useScrollProgress<HTMLDivElement>();
   const stages = t('processSection.stages', { returnObjects: true }) as Array<Stage>;
+  // Advances stage by stage: each one lights up when the scroll reaches it.
   const activeStages = Math.max(1, Math.ceil(progress * stages.length));
+  const stageProgress = (activeStages / stages.length) * 100;
+  const demo = useClientDemo();
 
   return (
     <section
@@ -133,14 +188,14 @@ export const ProcessSection = () => {
             />
           ))}
           <div className='absolute inset-x-0 bottom-0 h-0.5 bg-line-base'>
-            <div className='h-full bg-accent-ui' style={{ width: `${progress * 100}%` }} />
+            <div className='stage-progress h-full bg-accent-ui' style={{ width: `${stageProgress}%` }} />
           </div>
         </div>
 
         <ol className='relative mt-0 grid gap-0 lg:mt-14 lg:grid-cols-4'>
           {/* Mobile: vertical line that fills with the scroll. */}
           <span aria-hidden className='absolute top-2 bottom-8 left-[0.3125rem] w-0.5 bg-line-base lg:hidden'>
-            <span className='block w-full bg-accent-ui' style={{ height: `${progress * 100}%` }} />
+            <span className='stage-progress block w-full bg-accent-ui' style={{ height: `${stageProgress}%` }} />
           </span>
           {stages.map((stage, index) => {
             const isActive = index < activeStages;
@@ -209,17 +264,23 @@ export const ProcessSection = () => {
           {/* Mobile summary instead of the full preview. */}
           <div className='flex w-full flex-col gap-2 lg:hidden'>
             <div className='h-1.5 overflow-hidden rounded-[6px] bg-line-base'>
-              <div className='h-full rounded-[6px] bg-accent-ui' style={{ width: `${CLIENT_PROGRESS}%` }} />
+              <div
+                className='client-progress h-full rounded-[6px] bg-accent-ui'
+                style={{ width: `${DEMO_PROGRESS[demo.approvals]}%` }}
+              />
             </div>
             <p className='m-0 font-code text-small leading-5 text-foreground-soft'>
-              {t('processSection.clients.stage')} · {CLIENT_PROGRESS} %
+              {demo.approvals === 2 ? t('processSection.clients.launchStage') : t('processSection.clients.stage')} ·{' '}
+              {DEMO_PROGRESS[demo.approvals]} %
               <br />
-              {t('processSection.clients.pendingSummary')}
+              {demo.approvals === 2
+                ? t('processSection.clients.allApproved')
+                : t('processSection.clients.pendingSummary')}
             </p>
           </div>
         </div>
         <div className='reveal hidden flex-1 lg:block' style={revealIndex(1)}>
-          <ClientPanel />
+          <ClientPanel demo={demo} />
         </div>
       </div>
     </section>
