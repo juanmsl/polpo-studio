@@ -329,7 +329,7 @@ export const en: Translation = {
     },
     projectOptions: ['create an online store', 'design my website', 'build an app', 'improve my product'],
     budgetOptions: ['under USD 3,000', 'USD 3,000 – 8,000', 'USD 8,000 – 20,000', 'over USD 20,000', 'not sure yet'],
-    launchOptions: ['as soon as possible', 'in 1 month', 'in 3 months', 'in 6 months or more', 'not sure yet'],
+    launchOptions: ['this quarter', 'next quarter', 'in 6 months or more', 'not sure yet'],
     submit: 'Send idea',
     sending: 'Sending…',
     sendingNote: 'Don’t close this window',
@@ -362,7 +362,6 @@ export const en: Translation = {
       call: 'Book a 20‑min call',
       available: 'Available for new projects',
     },
-    mailSubject: 'New idea from polpo.studio',
   },
   footer: {
     brand: 'Polpo Studio',

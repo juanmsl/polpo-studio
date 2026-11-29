@@ -335,7 +335,7 @@ export const es = {
       'más de USD 20.000',
       'aún no lo sé',
     ],
-    launchOptions: ['lo antes posible', 'en 1 mes', 'en 3 meses', 'en 6 meses o más', 'aún no lo sé'],
+    launchOptions: ['este trimestre', 'el próximo trimestre', 'en 6 meses o más', 'aún no lo sé'],
     submit: 'Enviar idea',
     sending: 'Enviando…',
     sendingNote: 'No cierres esta ventana',
@@ -368,7 +368,6 @@ export const es = {
       call: 'Agendar llamada de 20 min',
       available: 'Disponibles para nuevos proyectos',
     },
-    mailSubject: 'Nueva idea desde polpo.studio',
   },
   footer: {
     brand: 'Polpo Studio',

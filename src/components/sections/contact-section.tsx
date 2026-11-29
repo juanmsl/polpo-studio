@@ -14,7 +14,15 @@ import { cn } from '@/lib/cn';
 import { sendIdea } from '@/lib/send-idea';
 import { getPath } from '@/routes/paths';
 
-type IdeaForm = { name: string; company: string; project: string; budget: string; launch: string; email: string };
+type IdeaForm = {
+  name: string;
+  company: string;
+  project: string;
+  budget: string;
+  launch: string;
+  email: string;
+  website: string;
+};
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed';
 
@@ -104,7 +112,7 @@ export const ContactSection = () => {
   } = useForm<IdeaForm>({
     mode: 'onSubmit',
     reValidateMode: 'onChange',
-    defaultValues: { name: '', company: '', project: '', budget: '', launch: '', email: '' },
+    defaultValues: { name: '', company: '', project: '', budget: '', launch: '', email: '', website: '' },
   });
   const values = watch();
   const isSending = status === 'sending';
@@ -133,10 +141,7 @@ export const ContactSection = () => {
     setStatus('sending');
 
     try {
-      await sendIdea(
-        { ...data, language: i18n.language, sentence },
-        { mailto: t('contactSection.direct.email'), subject: t('contactSection.mailSubject') },
-      );
+      await sendIdea({ ...data, language: i18n.language, sentence });
       setReference(String(Math.floor(1000 + Math.random() * 9000)).padStart(4, '0'));
       setStatus('sent');
     } catch {
@@ -206,6 +211,16 @@ export const ContactSection = () => {
                 <p className='m-0 font-code text-small leading-4 tracking-[0.06em] text-foreground-soft uppercase'>
                   {t('contactSection.formLabel')}
                 </p>
+
+                {/* Honeypot for bots: hidden from people and assistive technology. */}
+                <input
+                  {...register('website')}
+                  type='text'
+                  tabIndex={-1}
+                  autoComplete='off'
+                  aria-hidden
+                  className='hidden'
+                />
 
                 {(hasErrors || status === 'failed') && (
                   <p

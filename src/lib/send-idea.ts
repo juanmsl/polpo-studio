@@ -5,36 +5,22 @@ export type IdeaRequest = {
   budget: string;
   launch: string;
   email: string;
+  website: string;
   language: string;
   sentence: string;
 };
 
-type SendOptions = { mailto: string; subject: string };
+const DEFAULT_ENDPOINT = '/api/contact';
 
 /*
- * Sends the contact form. The destination is not decided yet:
- * - VITE_CONTACT_ENDPOINT set → POST JSON to it.
- * - Development without an endpoint → simulated (1.2 s) so the states can be tested.
- * - Production without an endpoint → opens the visitor's email app with the sentence prefilled.
+ * Sends the contact form to the Vercel function (api/contact.ts), which emails it with Resend.
+ * In local development (Vite doesn't run Vercel functions) the request is simulated, unless
+ * VITE_CONTACT_ENDPOINT points to a deployed endpoint.
  */
-export const sendIdea = async (request: IdeaRequest, { mailto, subject }: SendOptions) => {
-  const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
+export const sendIdea = async (request: IdeaRequest) => {
+  const configured = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
 
-  if (endpoint) {
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(request),
-    });
-
-    if (!response.ok) {
-      throw new Error(`Contact endpoint answered ${response.status}`);
-    }
-
-    return;
-  }
-
-  if (import.meta.env.DEV) {
+  if (import.meta.env.DEV && !configured) {
     await new Promise(resolve => {
       setTimeout(resolve, 1200);
     });
@@ -42,7 +28,13 @@ export const sendIdea = async (request: IdeaRequest, { mailto, subject }: SendOp
     return;
   }
 
-  window.location.href = `mailto:${mailto}?${new URLSearchParams({ subject, body: request.sentence })
-    .toString()
-    .replaceAll('+', '%20')}`;
+  const response = await fetch(configured ?? DEFAULT_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(request),
+  });
+
+  if (!response.ok) {
+    throw new Error(`Contact endpoint answered ${response.status}`);
+  }
 };
