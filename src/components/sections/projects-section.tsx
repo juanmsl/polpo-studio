@@ -1,5 +1,6 @@
 import { Typography } from 'polpo/components';
 import { useId, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
@@ -34,7 +35,10 @@ const ProjectCard = ({ project, index, isFeatured }: ProjectCardProps) => {
   const href = getPath('project', language, { slug: project.slug });
 
   return (
-    <article className='project-card group relative flex flex-col gap-3.5 lg:gap-5'>
+    <article
+      className='project-card group relative flex flex-col gap-3.5 lg:gap-5'
+      style={{ viewTransitionName: `project-${project.slug}` }}
+    >
       <div
         className={cn(
           'relative overflow-hidden rounded-[1.25rem] border border-border bg-surface transition-colors duration-(--duration-fast) group-hover:border-accent-ui group-focus-within:border-accent-ui',
@@ -80,6 +84,24 @@ export const ProjectsSection = () => {
   const visible = items.filter(item => filter === 'all' || PROJECT_META[item.slug]?.filters.includes(filter));
   const [featured, ...rest] = visible;
 
+  // Cards move to their new place with a view transition (300 ms); instant without support or with reduced motion.
+  const changeFilter = (option: Filter) => {
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!document.startViewTransition || reducedMotion) {
+      setFilter(option);
+
+      return;
+    }
+
+    document.documentElement.dataset.transition = 'projects';
+    const transition = document.startViewTransition(() => flushSync(() => setFilter(option)));
+
+    void transition.finished.finally(() => {
+      delete document.documentElement.dataset.transition;
+    });
+  };
+
   return (
     <section
       id={t('projectsSection.id')}
@@ -113,7 +135,7 @@ export const ProjectsSection = () => {
                 <button
                   type='button'
                   aria-pressed={filter === option}
-                  onClick={() => setFilter(option)}
+                  onClick={() => changeFilter(option)}
                   className={cn(
                     'touch-target flex rounded-pill border px-3 py-1.5 font-code text-small leading-4 whitespace-nowrap transition-colors duration-(--duration-fast)',
                     filter === option
@@ -128,10 +150,7 @@ export const ProjectsSection = () => {
           </ul>
         </div>
 
-        <div
-          key={filter}
-          className='projects-grid mt-7 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(0,760fr)_minmax(0,472fr)] lg:gap-4'
-        >
+        <div className='mt-7 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(0,760fr)_minmax(0,472fr)] lg:gap-4'>
           {featured && (
             <div className='reveal' style={revealIndex(2)}>
               <ProjectCard project={featured} index={items.indexOf(featured)} isFeatured />

@@ -254,11 +254,7 @@
     }
   }
 
-  /* Projects: filtered grid fades in (300 ms); ribbons drift on hover. */
-  .projects-grid {
-    animation: fade-in var(--duration-base) var(--ease-out);
-  }
-
+  /* Projects: ribbons drift on hover. */
   .project-ribbon {
     transition: translate var(--duration-slow) var(--ease-out);
 
@@ -519,4 +515,10 @@
 :root[data-loader] body {
   overflow: hidden !important;
   overscroll-behavior: none;
+}
+
+/* Projects filter: cards move to their new place (view transition, 300 ms). */
+:root[data-transition='projects']::view-transition-group(*) {
+  animation-duration: var(--duration-base);
+  animation-timing-function: var(--ease-out);
 }
