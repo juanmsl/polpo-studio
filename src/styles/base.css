@@ -296,9 +296,49 @@
     }
   }
 
-  /* Accordion panels fade in when opened. */
-  .service-panel:not([hidden]) {
-    animation: fade-in var(--duration-base) var(--ease-out);
+  /* Servicios accordion: the row, its title and the panel height animate when it opens or closes. */
+  .service-row {
+    transition:
+      padding var(--duration-slow) var(--ease-out),
+      background-color var(--duration-slow) var(--ease-out),
+      border-color var(--duration-slow) var(--ease-out),
+      border-radius var(--duration-slow) var(--ease-out),
+      opacity var(--duration-base) var(--ease-out),
+      translate var(--duration-slow) var(--ease-out);
+  }
+
+  .service-row-button {
+    transition: padding var(--duration-slow) var(--ease-out);
+  }
+
+  .service-row-title {
+    transition:
+      font-size var(--duration-slow) var(--ease-out),
+      line-height var(--duration-slow) var(--ease-out),
+      letter-spacing var(--duration-slow) var(--ease-out);
+  }
+
+  .service-panel {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--duration-slow) var(--ease-out),
+      opacity var(--duration-base) var(--ease-out);
+
+    &[data-open='true'] {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition-delay: 0s, 120ms;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .service-row,
+    .service-row-button,
+    .service-row-title,
+    .service-panel {
+      transition-duration: 0s;
+    }
   }
 
   /* Servicios strands band: lines draw down into the 8 points, then the dots appear. */

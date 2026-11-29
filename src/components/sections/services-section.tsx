@@ -3,7 +3,7 @@ import { useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { Ribbon } from '@/components/lines/ribbon';
+import { LiveRibbon } from '@/components/lines/live-ribbon';
 import { StrandsBand } from '@/components/lines/strands-band';
 import { buttonClasses } from '@/components/ui/button-styles';
 import { Chip } from '@/components/ui/chip';
@@ -85,11 +85,11 @@ export const ServicesSection = () => {
                 key={item.slug}
                 onPointerEnter={onPointerEnter(index)}
                 className={cn(
-                  'reveal transition-opacity duration-(--duration-base)',
+                  'service-row reveal border',
                   isDimmed && 'lg:opacity-45',
                   isOpen
-                    ? 'rounded-[1.25rem] border border-accent-ui bg-surface px-5 pt-5 pb-[1.375rem] lg:rounded-xl lg:px-8 lg:pt-8 lg:pb-9'
-                    : 'border-t border-border lg:px-2',
+                    ? 'rounded-[1.25rem] border-accent-ui bg-surface px-5 pt-5 pb-[1.375rem] lg:rounded-xl lg:px-8 lg:pt-8 lg:pb-9'
+                    : 'rounded-none border-transparent border-t-border bg-transparent px-0 py-0 lg:px-2',
                 )}
                 style={revealIndex(index)}
               >
@@ -101,7 +101,7 @@ export const ServicesSection = () => {
                       aria-controls={panelId}
                       onClick={() => setOpenIndex(isOpen ? null : index)}
                       className={cn(
-                        'flex w-full items-center gap-3 text-left lg:gap-6',
+                        'service-row-button flex w-full items-center gap-3 text-left lg:gap-6',
                         isOpen ? 'py-0' : 'py-[1.125rem] lg:py-[1.625rem]',
                       )}
                     >
@@ -115,7 +115,7 @@ export const ServicesSection = () => {
                       </span>
                       <span
                         className={cn(
-                          'flex-1 font-semibold',
+                          'service-row-title flex-1 font-semibold',
                           isOpen
                             ? 'text-header3 leading-(--text-header3--line-height) tracking-[-0.005em] lg:text-header2 lg:leading-(--text-header2--line-height) lg:tracking-[-0.02em]'
                             : 'text-header3 leading-(--text-header3--line-height) tracking-[-0.005em] lg:tracking-[-0.01em]',
@@ -154,40 +154,52 @@ export const ServicesSection = () => {
                   </Link>
                 </div>
 
-                <div id={panelId} hidden={!isOpen} className='service-panel'>
-                  <div className='mt-4 flex flex-col gap-4 lg:mt-7 lg:flex-row lg:items-end lg:gap-12'>
-                    <Ribbon
-                      seed={index}
-                      className='order-first h-20 w-full lg:order-last lg:h-[11.875rem] lg:w-[40rem] lg:shrink'
-                    />
-                    <div className='flex flex-col gap-4 lg:w-[33.5rem] lg:shrink-0 lg:gap-5 lg:pl-[4.5rem]'>
-                      <Typography
-                        variant='body'
-                        as='p'
-                        noPadding
-                        className='m-0 text-foreground-soft lg:max-w-[27.5rem] lg:text-[length:var(--text-header4)] lg:leading-(--text-header4--line-height)'
-                      >
-                        {item.description}
-                      </Typography>
-                      <ul className='flex flex-wrap gap-1.5 lg:gap-2'>
-                        {item.tags.map((tag, tagIndex) => (
-                          <li key={tag}>
-                            <Chip isActive={tagIndex === 0}>{tag}</Chip>
-                          </li>
-                        ))}
-                      </ul>
-                      <div className='flex flex-col gap-4 lg:flex-row lg:items-center'>
-                        <Link to={serviceHref} className={buttonClasses('primary', 'w-full lg:w-auto')}>
-                          {t('servicesSection.viewService')}
-                          <span aria-hidden>→</span>
-                        </Link>
-                        <Link
-                          to={getPath('projects', language)}
-                          className={buttonClasses('text', 'hidden lg:inline-flex')}
+                <div
+                  id={panelId}
+                  inert={!isOpen}
+                  aria-hidden={!isOpen}
+                  data-open={isOpen}
+                  className='service-panel grid'
+                >
+                  <div className='min-h-0 overflow-hidden'>
+                    <div className='mt-4 flex flex-col gap-4 lg:mt-7 lg:flex-row lg:items-end lg:gap-12'>
+                      {isOpen ? (
+                        <LiveRibbon
+                          seed={index}
+                          className='order-first h-20 w-full lg:order-last lg:h-[11.875rem] lg:w-[40rem] lg:shrink'
+                        />
+                      ) : (
+                        <div className='order-first h-20 w-full lg:order-last lg:h-[11.875rem] lg:w-[40rem] lg:shrink' />
+                      )}
+                      <div className='flex flex-col gap-4 lg:w-[33.5rem] lg:shrink-0 lg:gap-5 lg:pl-[4.5rem]'>
+                        <Typography
+                          variant='body'
+                          as='p'
+                          noPadding
+                          className='m-0 text-foreground-soft lg:max-w-[27.5rem] lg:text-[length:var(--text-header4)] lg:leading-(--text-header4--line-height)'
                         >
-                          {item.projects}
-                          <span aria-hidden>→</span>
-                        </Link>
+                          {item.description}
+                        </Typography>
+                        <ul className='flex flex-wrap gap-1.5 lg:gap-2'>
+                          {item.tags.map((tag, tagIndex) => (
+                            <li key={tag}>
+                              <Chip isActive={tagIndex === 0}>{tag}</Chip>
+                            </li>
+                          ))}
+                        </ul>
+                        <div className='flex flex-col gap-4 lg:flex-row lg:items-center'>
+                          <Link to={serviceHref} className={buttonClasses('primary', 'w-full lg:w-auto')}>
+                            {t('servicesSection.viewService')}
+                            <span aria-hidden>→</span>
+                          </Link>
+                          <Link
+                            to={getPath('projects', language)}
+                            className={buttonClasses('text', 'hidden lg:inline-flex')}
+                          >
+                            {item.projects}
+                            <span aria-hidden>→</span>
+                          </Link>
+                        </div>
                       </div>
                     </div>
                   </div>

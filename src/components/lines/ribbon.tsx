@@ -17,11 +17,21 @@ const WIDTH = 640;
 const HEIGHT = 190;
 const SAMPLES = 120;
 
-const ribbonPaths = (seed: number, lines: number) => {
+/**
+ * Y (0–1, relative to the height) of line `t` (0–1) at horizontal position `u` (0–1).
+ * `time` (ms) makes the ribbon undulate; 0 gives the static shape.
+ */
+export const ribbonY = (seed: number, t: number, u: number, time = 0) => {
   const frequency = 2.2 + (seed % 3) * 0.35;
-  const phase = seed * 1.3;
-  const center = HEIGHT / 2;
-  const amplitude = HEIGHT * 0.44;
+  const phase = seed * 1.3 + time / 2600;
+  const envelope = 0.7 + 0.3 * Math.sin(Math.PI * 2 * u * 0.6 + phase * 0.5);
+  const a = 0.5 + 0.44 * envelope * Math.sin(Math.PI * 2 * frequency * u + phase);
+  const b = 0.5 - 0.44 * envelope * Math.sin(Math.PI * 2 * frequency * u + phase + 0.35);
+
+  return a + (b - a) * t;
+};
+
+const ribbonPaths = (seed: number, lines: number) => {
   const paths: Array<string> = [];
 
   for (let i = 0; i < lines; i++) {
@@ -30,12 +40,8 @@ const ribbonPaths = (seed: number, lines: number) => {
 
     for (let s = 0; s <= SAMPLES; s++) {
       const u = s / SAMPLES;
-      const envelope = 0.7 + 0.3 * Math.sin(Math.PI * 2 * u * 0.6 + phase * 0.5);
-      const a = center + amplitude * envelope * Math.sin(Math.PI * 2 * frequency * u + phase);
-      const b = center - amplitude * envelope * Math.sin(Math.PI * 2 * frequency * u + phase + 0.35);
-      const y = a + (b - a) * t;
 
-      d += `${s === 0 ? 'M' : 'L'}${(u * WIDTH).toFixed(1)} ${y.toFixed(1)}`;
+      d += `${s === 0 ? 'M' : 'L'}${(u * WIDTH).toFixed(1)} ${(ribbonY(seed, t, u) * HEIGHT).toFixed(1)}`;
     }
 
     paths.push(d);
