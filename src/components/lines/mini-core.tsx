@@ -16,11 +16,34 @@ const mix = (a: LinePalette['accent'], b: LinePalette['accent'], t: number): Lin
   a[2] + (b[2] - a[2]) * t,
 ];
 
+const FOLLOW_EASING = 0.06;
+const MAX_OUTSIDE = 0.4;
+
+/** Fraction (0–1) of the core's box that falls outside the canvas when centered at `center`. */
+const outsideFraction = (center: Point, radius: number, width: number, height: number) => {
+  const halfWidth = radius * 1.15;
+  const halfHeight = radius * 1.15 * 0.86;
+  const left = Math.max(0, center[0] - halfWidth);
+  const right = Math.min(width, center[0] + halfWidth);
+  const top = Math.max(0, center[1] - halfHeight);
+  const bottom = Math.min(height, center[1] + halfHeight);
+  const inside = Math.max(0, right - left) * Math.max(0, bottom - top);
+
+  return 1 - inside / (4 * halfWidth * halfHeight);
+};
+
+type MiniCoreProps = {
+  /** Element that marks the core's resting place and size (the canvas covers the whole section). */
+  slotRef: React.RefObject<HTMLElement | null>;
+  className?: string;
+};
+
 /**
  * Small Núcleo (Estudio section): 36 contours that breathe, turn slowly and lean towards the cursor.
- * Pauses offscreen; static with reduced motion.
+ * It follows the cursor around the section, and goes back to its place when more than 40 % of it would
+ * fall outside the section. Pauses offscreen; static with reduced motion.
  */
-export const MiniCore = ({ className }: { className?: string }) => {
+export const MiniCore = ({ slotRef, className }: MiniCoreProps) => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const probeRef = useRef<HTMLSpanElement>(null);
   const paletteRef = useRef<LinePalette | null>(null);
@@ -49,6 +72,21 @@ export const MiniCore = ({ className }: { className?: string }) => {
     let isVisible = false;
     let pointer: Point | null = null;
     let lean: Point = [0, 0];
+    let position: Point | null = null;
+
+    const restCenter = (): [Point, number] => {
+      const slot = slotRef.current?.getBoundingClientRect();
+      const bounds = canvas.getBoundingClientRect();
+
+      if (!slot) {
+        return [[width / 2, height / 2], Math.min(width, height) * 0.3];
+      }
+
+      return [
+        [slot.left - bounds.left + slot.width / 2, slot.top - bounds.top + slot.height / 2],
+        Math.min(slot.width, slot.height) * 0.42,
+      ];
+    };
 
     const draw = (now: number) => {
       const palette = paletteRef.current;
@@ -58,8 +96,15 @@ export const MiniCore = ({ className }: { className?: string }) => {
       }
 
       const time = reducedMotion ? 0 : now;
-      const center: Point = [width / 2, height / 2];
-      const radius = Math.min(width, height) * 0.42;
+      const [rest, radius] = restCenter();
+      const follows = !reducedMotion && pointer && outsideFraction(pointer, radius, width, height) <= MAX_OUTSIDE;
+      const goal: Point = follows && pointer ? pointer : rest;
+
+      position = position
+        ? [position[0] + (goal[0] - position[0]) * FOLLOW_EASING, position[1] + (goal[1] - position[1]) * FOLLOW_EASING]
+        : rest;
+
+      const center = position;
       const target: Point = pointer ? [(pointer[0] - center[0]) * 0.08, (pointer[1] - center[1]) * 0.08] : [0, 0];
 
       lean = [lean[0] + (target[0] - lean[0]) * 0.08, lean[1] + (target[1] - lean[1]) * 0.08];
@@ -122,8 +167,11 @@ export const MiniCore = ({ className }: { className?: string }) => {
 
     const onPointerMove = (event: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const isInside = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
 
-      pointer = event.pointerType === 'touch' ? null : [event.clientX - rect.left, event.clientY - rect.top];
+      pointer = event.pointerType === 'touch' || !isInside ? null : [x, y];
     };
 
     resizeObserver.observe(canvas);
@@ -136,10 +184,10 @@ export const MiniCore = ({ className }: { className?: string }) => {
       intersectionObserver.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
     };
-  }, []);
+  }, [slotRef]);
 
   return (
-    <div aria-hidden className={cn('relative', className)}>
+    <div aria-hidden className={cn('pointer-events-none absolute inset-0', className)}>
       <canvas ref={canvasRef} className='block size-full' />
       <span ref={probeRef} className='hidden' />
     </div>
