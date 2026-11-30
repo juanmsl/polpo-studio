@@ -484,6 +484,88 @@ export const en: Translation = {
       available: 'Available for new projects',
     },
   },
+  legal: {
+    label: 'Legal',
+    updated: 'Last updated: November 28, 2026',
+    notice: 'Reference text — a lawyer must review it before it is published.',
+    tocLabel: 'On this page',
+    footerPrivacy: 'Privacy policy',
+    footerTerms: 'Terms',
+    cookieSettings: 'Change my cookie preferences',
+    privacy: {
+      title: 'Personal data processing policy',
+      metaTitle: 'Privacy policy — Polpo Studio',
+      description: 'How Polpo Studio collects, uses and protects your personal data.',
+      sections: [
+        {
+          title: 'Data controller',
+          text: 'Polpo Studio [company name and tax ID to be defined], based in Bogotá, Colombia. Contact email: hola@polpo.studio.',
+        },
+        {
+          title: 'Data we collect',
+          text: 'What you give us in the contact form (name, company, email and details of your project) and anonymous browsing data if you accept the measurement cookies.',
+        },
+        {
+          title: 'What we use it for',
+          text: 'To answer your request, prepare proposals, keep in touch about your project and improve the site. We do not sell or share your data with third parties for commercial purposes.',
+        },
+        {
+          title: 'Your rights',
+          text: 'Under Colombian Law 1581 of 2012, you can access, update, correct and request the deletion of your data, and revoke the authorization you gave us.',
+        },
+        {
+          title: 'How to exercise them',
+          text: 'Write to hola@polpo.studio. We answer queries within 10 business days and complaints within 15 business days.',
+        },
+        {
+          title: 'Cookies',
+          text: 'We use necessary cookies for the site to work and, only if you accept them, measurement cookies to understand how it is used. You can change your choice at any time.',
+        },
+        {
+          title: 'Changes to this policy',
+          text: 'If we update it, we will publish the new version on this page with its date.',
+        },
+      ],
+    },
+    terms: {
+      title: 'Terms of use',
+      metaTitle: 'Terms of use — Polpo Studio',
+      description: 'Conditions for using the Polpo Studio website.',
+      sections: [
+        {
+          title: 'Use of the site',
+          text: 'This site presents the services of Polpo Studio. You can browse it freely as long as you do so lawfully and without affecting how it works.',
+        },
+        {
+          title: 'Intellectual property',
+          text: 'The Polpo brand, the logo, the copy, illustrations and code of the site belong to Polpo Studio. The projects shown belong to their respective clients.',
+        },
+        {
+          title: 'Proposals and prices',
+          text: 'The information on the site is for guidance. The terms of each project are agreed in a written proposal.',
+        },
+        {
+          title: 'External links',
+          text: 'We are not responsible for the content of third-party sites linked from here.',
+        },
+        { title: 'Governing law', text: 'These terms are governed by the laws of the Republic of Colombia.' },
+      ],
+    },
+  },
+  cookies: {
+    label: 'Cookie notice',
+    title: 'We use cookies to improve the site',
+    text: 'The necessary ones make it work. The measurement ones, only if you accept them, help us understand how it is used.',
+    accept: 'Accept',
+    necessary: 'Necessary only',
+    configure: 'Settings',
+    necessaryLabel: 'Necessary',
+    necessaryHint: 'Always on: they keep your theme and language.',
+    measurementLabel: 'Measurement',
+    measurementHint: 'They tell us which pages are visited, without identifying you.',
+    save: 'Save my choice',
+    policy: 'Privacy policy',
+  },
   footer: {
     brand: 'Polpo Studio',
     tagline: ['Independent digital studio.', 'Strategy, design and development.'],

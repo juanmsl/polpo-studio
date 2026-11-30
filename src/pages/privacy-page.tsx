@@ -1,0 +1,41 @@
+import { useTranslation } from 'react-i18next';
+
+import { LegalPage } from '@/components/inner/legal-page';
+import { openCookieNotice } from '@/lib/cookie-consent';
+
+import type { RouteHandle } from '@/routes/paths';
+
+export const handle: RouteHandle = { routeId: 'privacy' };
+
+type Section = { title: string; text: string };
+
+/** Página · Política de datos (Figma 07). Reference text: a lawyer must review it before publishing. */
+const PrivacyPage = () => {
+  const { t } = useTranslation();
+  const sections = t('legal.privacy.sections', { returnObjects: true }) as Array<Section>;
+
+  return (
+    <>
+      <title>{t('legal.privacy.metaTitle')}</title>
+      <meta name='description' content={t('legal.privacy.description')} />
+
+      <LegalPage
+        title={t('legal.privacy.title')}
+        sections={sections}
+        extras={{
+          5: (
+            <button
+              type='button'
+              onClick={openCookieNotice}
+              className='touch-target self-start font-code text-small leading-4 tracking-[0.06em] text-accent-text underline-offset-4 hover:underline'
+            >
+              {t('legal.cookieSettings')}
+            </button>
+          ),
+        }}
+      />
+    </>
+  );
+};
+
+export default PrivacyPage;

@@ -348,6 +348,67 @@
     }
   }
 
+  /* Cookie notice: enters from below; the switches are native checkboxes styled as toggles. */
+  .cookie-notice {
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity var(--duration-base) var(--ease-out),
+        translate var(--duration-base) var(--ease-out);
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 1rem;
+      }
+    }
+  }
+
+  .cookie-switch {
+    appearance: none;
+    position: relative;
+    flex-shrink: 0;
+    width: 2.5rem;
+    height: 1.5rem;
+    margin: 0;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-line-base);
+    cursor: pointer;
+    transition: background-color var(--duration-fast) var(--ease-out);
+
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0.1875rem;
+      left: 0.1875rem;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 999px;
+      background: var(--color-foreground-soft);
+      transition:
+        translate var(--duration-fast) var(--ease-out),
+        background-color var(--duration-fast) var(--ease-out);
+    }
+
+    &:checked {
+      background: var(--color-accent-ui);
+
+      &::after {
+        translate: 1rem 0;
+        background: var(--color-on-accent);
+      }
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-accent-text);
+      outline-offset: 2px;
+    }
+  }
+
   /* Inner pages: full-width section with a top border and the page gutters. */
   .inner-section {
     border-top: 1px solid var(--color-border);

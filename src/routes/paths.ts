@@ -17,6 +17,8 @@ export const ROUTE_PATHS = {
   projects: { es: 'proyectos', en: 'projects' },
   project: { es: 'proyectos/:slug', en: 'projects/:slug' },
   contact: { es: 'contacto', en: 'contact' },
+  privacy: { es: 'politica-de-datos', en: 'privacy-policy' },
+  terms: { es: 'terminos', en: 'terms' },
 } as const satisfies Record<string, Record<Language, string>>;
 
 export type RouteId = keyof typeof ROUTE_PATHS;
@@ -30,6 +32,8 @@ export const ROUTE_FILES: Partial<Record<RouteId, string>> = {
   projects: 'pages/projects-page.tsx',
   project: 'pages/case-page.tsx',
   contact: 'pages/contact-page.tsx',
+  privacy: 'pages/privacy-page.tsx',
+  terms: 'pages/terms-page.tsx',
 };
 
 /* Landing section anchors, translated like the slugs. */

@@ -492,6 +492,88 @@ export const es = {
       available: 'Disponibles para nuevos proyectos',
     },
   },
+  legal: {
+    label: 'Legal',
+    updated: 'Última actualización: 28 de noviembre de 2026',
+    notice: 'Texto de referencia — debe revisarlo un abogado antes de publicarlo.',
+    tocLabel: 'En esta página',
+    footerPrivacy: 'Política de datos',
+    footerTerms: 'Términos',
+    cookieSettings: 'Cambiar mis preferencias de cookies',
+    privacy: {
+      title: 'Política de tratamiento de datos personales',
+      metaTitle: 'Política de datos — Polpo Studio',
+      description: 'Cómo Polpo Studio recoge, usa y protege tus datos personales.',
+      sections: [
+        {
+          title: 'Responsable del tratamiento',
+          text: 'Polpo Studio [razón social y NIT por definir], con domicilio en Bogotá, Colombia. Correo de contacto: hola@polpo.studio.',
+        },
+        {
+          title: 'Datos que recogemos',
+          text: 'Los que nos das en el formulario de contacto (nombre, empresa, correo y detalles de tu proyecto) y datos de navegación anónimos si aceptas las cookies de medición.',
+        },
+        {
+          title: 'Para qué los usamos',
+          text: 'Para responder tu solicitud, preparar propuestas, mantener la comunicación sobre tu proyecto y mejorar el sitio. No vendemos ni compartimos tus datos con terceros para fines comerciales.',
+        },
+        {
+          title: 'Tus derechos',
+          text: 'Conforme a la Ley 1581 de 2012, puedes conocer, actualizar, rectificar y solicitar la supresión de tus datos, así como revocar la autorización que nos diste.',
+        },
+        {
+          title: 'Cómo ejercerlos',
+          text: 'Escríbenos a hola@polpo.studio. Responderemos consultas en máximo 10 días hábiles y reclamos en máximo 15 días hábiles.',
+        },
+        {
+          title: 'Cookies',
+          text: 'Usamos cookies necesarias para que el sitio funcione y, solo si las aceptas, cookies de medición para entender cómo se usa. Puedes cambiar tu elección en cualquier momento.',
+        },
+        {
+          title: 'Cambios a esta política',
+          text: 'Si la actualizamos, publicaremos la nueva versión en esta página con su fecha.',
+        },
+      ],
+    },
+    terms: {
+      title: 'Términos de uso',
+      metaTitle: 'Términos de uso — Polpo Studio',
+      description: 'Condiciones para usar el sitio de Polpo Studio.',
+      sections: [
+        {
+          title: 'Uso del sitio',
+          text: 'Este sitio presenta los servicios de Polpo Studio. Puedes navegarlo libremente siempre que lo hagas de forma lícita y sin afectar su funcionamiento.',
+        },
+        {
+          title: 'Propiedad intelectual',
+          text: 'La marca Polpo, el logotipo, los textos, ilustraciones y el código del sitio pertenecen a Polpo Studio. Los proyectos mostrados pertenecen a sus respectivos clientes.',
+        },
+        {
+          title: 'Propuestas y precios',
+          text: 'La información del sitio es orientativa. Las condiciones de cada proyecto se acuerdan en una propuesta escrita.',
+        },
+        {
+          title: 'Enlaces externos',
+          text: 'No somos responsables del contenido de sitios de terceros enlazados desde aquí.',
+        },
+        { title: 'Ley aplicable', text: 'Estos términos se rigen por las leyes de la República de Colombia.' },
+      ],
+    },
+  },
+  cookies: {
+    label: 'Aviso de cookies',
+    title: 'Usamos cookies para mejorar el sitio',
+    text: 'Las necesarias hacen que funcione. Las de medición, solo si las aceptas, nos ayudan a entender cómo se usa.',
+    accept: 'Aceptar',
+    necessary: 'Solo necesarias',
+    configure: 'Configurar',
+    necessaryLabel: 'Necesarias',
+    necessaryHint: 'Siempre activas: guardan tu tema y tu idioma.',
+    measurementLabel: 'Medición',
+    measurementHint: 'Nos dicen qué páginas se visitan, sin identificarte.',
+    save: 'Guardar mi elección',
+    policy: 'Política de datos',
+  },
   footer: {
     brand: 'Polpo Studio',
     tagline: ['Estudio digital independiente.', 'Estrategia, diseño y desarrollo.'],

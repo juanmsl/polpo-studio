@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { I18nextProvider } from 'react-i18next';
 import { Outlet, useLocation } from 'react-router';
 
+import { CookieNotice } from '../components/cookies/cookie-notice';
 import { SiteFooter } from '../components/site-footer/site-footer';
 import { SiteHeader } from '../components/site-header/site-header';
 import { ThemeControls } from '../components/theme/theme-controls';
@@ -24,6 +25,7 @@ const LanguageLayout = () => {
       <Outlet />
       <SiteFooter />
       <ThemeControls />
+      <CookieNotice />
     </I18nextProvider>
   );
 };
