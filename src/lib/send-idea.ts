@@ -8,6 +8,8 @@ export type IdeaRequest = {
   website: string;
   language: string;
   sentence: string;
+  /** When the visitor accepted the data policy (ISO date, browser clock). */
+  privacyAcceptedAt: string;
 };
 
 const DEFAULT_ENDPOINT = '/api/contact';

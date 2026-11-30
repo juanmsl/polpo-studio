@@ -23,6 +23,8 @@ type IdeaForm = {
   launch: string;
   email: string;
   website: string;
+  /** Authorization of the data policy (Ley 1581): required to send. */
+  privacy: boolean;
 };
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed';
@@ -122,7 +124,16 @@ export const ContactSection = ({ variant = 'section' }: ContactSectionProps) => 
   } = useForm<IdeaForm>({
     mode: 'onSubmit',
     reValidateMode: 'onChange',
-    defaultValues: { name: '', company: '', project: '', budget: '', launch: '', email: '', website: '' },
+    defaultValues: {
+      name: '',
+      company: '',
+      project: '',
+      budget: '',
+      launch: '',
+      email: '',
+      website: '',
+      privacy: false,
+    },
   });
   const values = watch();
   const isSending = status === 'sending';
@@ -151,7 +162,10 @@ export const ContactSection = ({ variant = 'section' }: ContactSectionProps) => 
     setStatus('sending');
 
     try {
-      await sendIdea({ ...data, language: i18n.language, sentence });
+      const { privacy: _privacy, ...fields } = data;
+
+      // The checkbox is required, so reaching here means it was accepted now.
+      await sendIdea({ ...fields, language: i18n.language, sentence, privacyAcceptedAt: new Date().toISOString() });
       setReference(String(Math.floor(1000 + Math.random() * 9000)).padStart(4, '0'));
       setStatus('sent');
     } catch {
@@ -373,7 +387,38 @@ export const ContactSection = ({ variant = 'section' }: ContactSectionProps) => 
                   </p>
                 )}
 
-                <div className='flex flex-col gap-4 pt-5 sm:flex-row sm:items-center sm:gap-5'>
+                <div className='flex flex-col gap-1 pt-3'>
+                  <label className='flex min-h-11 cursor-pointer items-center gap-2.5 self-start text-[0.8125rem] leading-5 text-foreground-soft'>
+                    <input
+                      {...register('privacy', { required: t('contactSection.errors.privacy') })}
+                      type='checkbox'
+                      aria-invalid={Boolean(errors.privacy) || undefined}
+                      aria-describedby={errors.privacy ? `${errorId}-privacy` : undefined}
+                      disabled={isSending}
+                      className='consent-checkbox'
+                    />
+                    <span>
+                      {t('contactSection.privacy.before')}
+                      <Link
+                        to={getPath('privacy', language)}
+                        className='text-foreground underline underline-offset-2 hover:text-accent-text'
+                      >
+                        {t('contactSection.privacy.link')}
+                      </Link>
+                      {t('contactSection.privacy.after')}
+                    </span>
+                  </label>
+                  {errors.privacy?.message && (
+                    <p
+                      id={`${errorId}-privacy`}
+                      className='m-0 font-code text-small leading-4 tracking-[0.06em] text-error'
+                    >
+                      {errors.privacy.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className='flex flex-col gap-4 pt-2 sm:flex-row sm:items-center sm:gap-5'>
                   <button
                     type='submit'
                     disabled={isSending}

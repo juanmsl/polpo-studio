@@ -464,6 +464,7 @@ export const en: Translation = {
     sending: 'Sending…',
     sendingNote: 'Don’t close this window',
     responseTime: 'We reply in under 24 h',
+    privacy: { before: 'I accept the ', link: 'personal data policy', after: '.' },
     errors: {
       summary: 'One detail is missing to send your idea.',
       name: '↳ Tell us your name.',
@@ -471,6 +472,7 @@ export const en: Translation = {
       emailMissing: '↳ Write your email so we can reply.',
       emailAt: '↳ Check your email: the @ seems to be missing.',
       emailInvalid: '↳ Check your email: it looks incomplete.',
+      privacy: '↳ Tick the box so we can send your idea.',
       send: 'We couldn’t send your idea. Try again or write to hola@polpo.studio.',
     },
     sent: {

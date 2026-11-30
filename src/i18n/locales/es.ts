@@ -476,6 +476,7 @@ export const es = {
     sending: 'Enviando…',
     sendingNote: 'No cierres esta ventana',
     responseTime: 'Respondemos en menos de 24 h',
+    privacy: { before: 'Acepto la ', link: 'política de tratamiento de datos', after: '.' },
     errors: {
       summary: 'Falta un dato para enviar tu idea.',
       name: '↳ Cuéntanos tu nombre.',
@@ -483,6 +484,7 @@ export const es = {
       emailMissing: '↳ Escríbenos tu correo para poder responderte.',
       emailAt: '↳ Revisa tu correo: parece que falta la @.',
       emailInvalid: '↳ Revisa tu correo: parece incompleto.',
+      privacy: '↳ Marca la casilla para poder enviar tu idea.',
       send: 'No pudimos enviar tu idea. Inténtalo de nuevo o escríbenos a hola@polpo.studio.',
     },
     sent: {

@@ -15,6 +15,7 @@ type IdeaPayload = {
   email?: unknown;
   language?: unknown;
   sentence?: unknown;
+  privacyAcceptedAt?: unknown;
   // Honeypot: real visitors never fill it.
   website?: unknown;
 };
@@ -55,10 +56,12 @@ export async function POST(request: Request) {
     launch: text(payload.launch),
     email: text(payload.email),
     language: text(payload.language) || 'es',
+    privacyAcceptedAt: text(payload.privacyAcceptedAt),
     sentence: typeof payload.sentence === 'string' ? payload.sentence.trim().slice(0, 1500) : '',
   };
 
-  if (!idea.name || !idea.project || !EMAIL_PATTERN.test(idea.email)) {
+  // The form only sends after the data policy checkbox is ticked; keep a record of when.
+  if (!idea.name || !idea.project || !EMAIL_PATTERN.test(idea.email) || !idea.privacyAcceptedAt) {
     return json({ ok: false, error: 'invalid_fields' }, 400);
   }
 
@@ -72,6 +75,7 @@ export async function POST(request: Request) {
     `Lanzamiento: ${idea.launch || '—'}`,
     `Correo: ${idea.email}`,
     `Idioma: ${idea.language}`,
+    `Aceptó la política de datos: ${idea.privacyAcceptedAt} (navegador) · ${new Date().toISOString()} (servidor)`,
   ];
 
   const response = await fetch('https://api.resend.com/emails', {
