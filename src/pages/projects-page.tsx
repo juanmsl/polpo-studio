@@ -10,6 +10,7 @@ import { SectionLabel } from '@/components/ui/section-label';
 import { useLanguage } from '@/hooks/use-language';
 import { revealIndex, useReveal } from '@/hooks/use-reveal';
 import { getPath, type RouteHandle } from '@/routes/paths';
+import { Seo } from '@/seo/seo';
 
 export const handle: RouteHandle = { routeId: 'projects' };
 
@@ -41,13 +42,17 @@ const YourProject = () => {
 /** Página · Proyectos (Figma 07; mobile and tablet in 15): filters, every case and the "Tu proyecto" card. */
 const ProjectsPage = () => {
   const { t } = useTranslation();
+  const { language } = useLanguage();
   const ref = useReveal<HTMLDivElement>();
   const { filter, changeFilter, items, visible } = useProjectFilter();
 
   return (
     <>
-      <title>{t('projectsPage.metaTitle')}</title>
-      <meta name='description' content={t('projectsPage.intro')} />
+      <Seo
+        title={t('projectsPage.metaTitle')}
+        description={t('projectsPage.intro')}
+        breadcrumb={[[t('nav.projects'), getPath('projects', language)]]}
+      />
 
       <main>
         <PageIntro label={t('projectsPage.label')} title={t('projectsPage.title')} intro={t('projectsPage.intro')}>

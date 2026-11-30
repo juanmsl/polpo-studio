@@ -6,6 +6,7 @@ import { ProcessSection } from '@/components/sections/process-section';
 import { ProjectsSection } from '@/components/sections/projects-section';
 import { ServicesSection } from '@/components/sections/services-section';
 import { StudioSection } from '@/components/sections/studio-section';
+import { Seo } from '@/seo/seo';
 
 import type { RouteHandle } from '@/routes/paths';
 
@@ -17,8 +18,7 @@ const HomePage = () => {
 
   return (
     <>
-      <title>{t('meta.title')}</title>
-      <meta name='description' content={t('meta.description')} />
+      <Seo title={t('meta.title')} description={t('meta.description')} image='home' />
 
       <main>
         <HeroBanner />

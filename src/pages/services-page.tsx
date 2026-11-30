@@ -13,6 +13,7 @@ import { COMBOS, PACKAGE_PARAM, SERVICES } from '@/content/services';
 import { useLanguage } from '@/hooks/use-language';
 import { revealIndex, useReveal } from '@/hooks/use-reveal';
 import { getPath, type RouteHandle } from '@/routes/paths';
+import { Seo } from '@/seo/seo';
 
 export const handle: RouteHandle = { routeId: 'services' };
 
@@ -144,11 +145,15 @@ const Combos = () => {
 /** Página · Servicios (Figma 07; mobile and tablet in 15): the 8 services as cards and frequent combinations. */
 const ServicesPage = () => {
   const { t } = useTranslation();
+  const { language } = useLanguage();
 
   return (
     <>
-      <title>{t('servicesPage.metaTitle')}</title>
-      <meta name='description' content={t('servicesPage.intro')} />
+      <Seo
+        title={t('servicesPage.metaTitle')}
+        description={t('servicesPage.intro')}
+        breadcrumb={[[t('nav.services'), getPath('services', language)]]}
+      />
 
       <main>
         <PageIntro label={t('servicesPage.label')} title={t('servicesPage.title')} intro={t('servicesPage.intro')} />

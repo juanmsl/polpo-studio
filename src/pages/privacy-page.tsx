@@ -1,9 +1,10 @@
 import { useTranslation } from 'react-i18next';
 
 import { LegalPage } from '@/components/inner/legal-page';
+import { useLanguage } from '@/hooks/use-language';
 import { openCookiePreferences } from '@/lib/cookie-consent';
-
-import type { RouteHandle } from '@/routes/paths';
+import { getPath, type RouteHandle } from '@/routes/paths';
+import { Seo } from '@/seo/seo';
 
 export const handle: RouteHandle = { routeId: 'privacy' };
 
@@ -12,12 +13,16 @@ type Section = { title: string; text: string };
 /** Página · Política de datos (Figma 07). Reference text: a lawyer must review it before publishing. */
 const PrivacyPage = () => {
   const { t } = useTranslation();
+  const { language } = useLanguage();
   const sections = t('legal.privacy.sections', { returnObjects: true }) as Array<Section>;
 
   return (
     <>
-      <title>{t('legal.privacy.metaTitle')}</title>
-      <meta name='description' content={t('legal.privacy.description')} />
+      <Seo
+        title={t('legal.privacy.metaTitle')}
+        description={t('legal.privacy.description')}
+        breadcrumb={[[t('legal.footerPrivacy'), getPath('privacy', language)]]}
+      />
 
       <LegalPage
         title={t('legal.privacy.title')}

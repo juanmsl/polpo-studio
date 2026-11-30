@@ -5,6 +5,7 @@ import type { Translation } from './es';
 
 export const en: Translation = {
   meta: {
+    breadcrumbHome: 'Home',
     title: 'Polpo Studio — Digital studio for strategy, design and development',
     description:
       'Polpo Studio is a digital studio for strategy, design and development. Write your idea and let’s get started.',

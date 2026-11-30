@@ -14,6 +14,9 @@ import { getProjectIndex, PROJECTS } from '@/content/projects';
 import { useLanguage } from '@/hooks/use-language';
 import { revealIndex, useReveal } from '@/hooks/use-reveal';
 import { getPath, type RouteHandle } from '@/routes/paths';
+import { Seo } from '@/seo/seo';
+import { ogImage } from '@/seo/site';
+import { caseLd } from '@/seo/structured-data';
 
 import type { CasePageContent } from '@/i18n/locales/case-pages.es';
 
@@ -66,6 +69,7 @@ const CasePage = () => {
   const items = t('projectsSection.items', { returnObjects: true }) as Array<ProjectItem>;
   const summary = items[index];
   const content = (t('casePages', { returnObjects: true }) as Array<CasePageContent>)[index];
+  const path = getPath('project', language, { slug });
   const nextIndex = (index + 1) % PROJECTS.length;
   const next = items[nextIndex];
   const data = [
@@ -77,8 +81,25 @@ const CasePage = () => {
 
   return (
     <>
-      <title>{t('casePage.metaTitle', { name: content.client })}</title>
-      <meta name='description' content={content.tagline} />
+      <Seo
+        title={t('casePage.metaTitle', { name: content.client })}
+        description={content.tagline}
+        image={`case-${slug}`}
+        type='article'
+        breadcrumb={[
+          [t('nav.projects'), getPath('projects', language)],
+          [content.client, path],
+        ]}
+        entities={[
+          caseLd({
+            name: content.client,
+            description: content.tagline,
+            path,
+            image: ogImage(`case-${slug}`, language),
+            language,
+          }),
+        ]}
+      />
 
       <main>
         <div ref={heroRef} data-reveal className='px-(--page-gutter) pt-28 pb-16 md:pt-36 md:pb-20 lg:pt-40 lg:pb-24'>

@@ -83,6 +83,14 @@
 - 30 iconos de interfaz ("icono/…") de 24 px, trazo 1.6 px.
 - Imágenes OG 1200×630: inicio, servicio, caso, genérica y variante clara.
 - Errores: 404 (escritorio y móvil) y 500 ("Algo se enredó de nuestro lado.").
+- **Imágenes OG por página** (sección "09 · Imágenes OG por página" en la página 08 de Figma): 26 variantes de las plantillas, en ES y EN: inicio, genérica (Estudio, Servicios, Proyectos, Contacto y legales), los 8 servicios (cada uno con el brazo de su hero; el 04 conserva el de la plantilla) y los 3 casos (Ruta y Atlas con el visual de su tarjeta en Proyectos). Exportadas a `public/og/og-<página>-<idioma>.jpg`; si cambia un texto, se edita la variante en Figma y se vuelve a exportar.
+
+## SEO
+- Dominio: **https://polpo.studio** (`src/seo/site.ts`, una sola constante).
+- **Indexación bloqueada** mientras el contenido sea de ejemplo: `SITE.indexable = false` pone `noindex, nofollow` en todas las páginas. Para publicar, cambiarlo a `true`. `robots.txt` permite rastrear (los buscadores necesitan leer el `noindex`) y apunta al sitemap.
+- Cada página: título, descripción, canónica, alternativas `es` / `en` / `x-default` (→ `/`), Open Graph y tarjeta de Twitter con su imagen OG.
+- Datos estructurados (JSON-LD) en todas las páginas: el estudio como `ProfessionalService` (correo, teléfono y ciudad salen de los textos del sitio), `WebSite`, migas de pan, `Service` en cada servicio y `CreativeWork` en cada caso.
+- `sitemap.xml` y `robots.txt` se generan al construir (`react-router.config.ts › buildEnd`).
 
 ## Loader inicial · opción B
 - En cada carga completa del sitio (recargas incluidas; no al navegar entre páginas). Duración real: 1,2 s de carga + 0,7 s en "listo" + 0,45 s de salida.

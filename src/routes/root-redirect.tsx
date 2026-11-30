@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 
 import { FALLBACK_LANGUAGE, getPreferredLanguage, LANGUAGE_STORAGE_KEY, LANGUAGES } from '../i18n/config';
+import { absoluteUrl, SITE } from '../seo/site';
 
 /*
  * "/" has no content of its own: it sends the visitor to /es or /en.
@@ -32,6 +33,11 @@ const RootRedirect = () => {
   return (
     <>
       <title>Polpo Studio</title>
+      <meta name='robots' content={SITE.indexable ? 'index, follow' : 'noindex, nofollow'} />
+      {LANGUAGES.map(language => (
+        <link key={language} rel='alternate' hrefLang={language} href={absoluteUrl(`/${language}`)} />
+      ))}
+      <link rel='alternate' hrefLang='x-default' href={absoluteUrl('/')} />
       <script dangerouslySetInnerHTML={{ __html: REDIRECT_SCRIPT }} />
       <main className='mx-auto flex min-h-dvh w-full max-w-content items-center gap-6 px-(--page-gutter)'>
         <a href='/es' hrefLang='es' lang='es' className='inline-flex min-h-11 items-center'>

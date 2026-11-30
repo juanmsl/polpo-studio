@@ -5,9 +5,10 @@ import { useTranslation } from 'react-i18next';
 import { PageCta } from '@/components/inner/page-cta';
 import { MiniCore } from '@/components/lines/mini-core';
 import { SectionLabel } from '@/components/ui/section-label';
+import { useLanguage } from '@/hooks/use-language';
 import { revealIndex, useReveal } from '@/hooks/use-reveal';
-
-import type { RouteHandle } from '@/routes/paths';
+import { getPath, type RouteHandle } from '@/routes/paths';
+import { Seo } from '@/seo/seo';
 
 export const handle: RouteHandle = { routeId: 'studio' };
 
@@ -192,11 +193,15 @@ const Team = () => {
 /** Página · Estudio (Figma 07; mobile and tablet in 15). */
 const StudioPage = () => {
   const { t } = useTranslation();
+  const { language } = useLanguage();
 
   return (
     <>
-      <title>{t('studioPage.metaTitle')}</title>
-      <meta name='description' content={t('studioPage.intro')} />
+      <Seo
+        title={t('studioPage.metaTitle')}
+        description={t('studioPage.intro')}
+        breadcrumb={[[t('nav.studio'), getPath('studio', language)]]}
+      />
 
       <main>
         <Hero />

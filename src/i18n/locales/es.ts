@@ -3,6 +3,7 @@ import { servicePagesEs } from './service-pages.es';
 
 export const es = {
   meta: {
+    breadcrumbHome: 'Inicio',
     title: 'Polpo Studio — Estudio digital de estrategia, diseño y desarrollo',
     description: 'Polpo Studio es un estudio digital de estrategia, diseño y desarrollo. Escribe tu idea y empecemos.',
   },

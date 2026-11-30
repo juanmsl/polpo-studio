@@ -18,6 +18,8 @@ import { revealIndex, useReveal } from '@/hooks/use-reveal';
 import { useScrollProgress } from '@/hooks/use-scroll-progress';
 import { cn } from '@/lib/cn';
 import { getPath, type RouteHandle } from '@/routes/paths';
+import { Seo } from '@/seo/seo';
+import { serviceLd } from '@/seo/structured-data';
 
 import type { ServicePageContent } from '@/i18n/locales/service-pages.es';
 
@@ -241,12 +243,21 @@ const ServicePage = () => {
   }
 
   const content = (t('servicePages', { returnObjects: true }) as Array<ServicePageContent>)[index];
+  const path = getPath('service', language, { slug });
   const summary = (t('servicesSection.items', { returnObjects: true }) as Array<ServiceSummary>)[index];
 
   return (
     <>
-      <title>{t('servicePage.metaTitle', { title: summary.title })}</title>
-      <meta name='description' content={content.intro} />
+      <Seo
+        title={t('servicePage.metaTitle', { title: summary.title })}
+        description={content.intro}
+        image={`service-${SERVICES[index].slugs[language]}`}
+        breadcrumb={[
+          [t('nav.services'), getPath('services', language)],
+          [summary.title, path],
+        ]}
+        entities={[serviceLd({ name: summary.title, description: content.intro, path, language })]}
+      />
 
       <main>
         <Hero index={index} title={summary.title} content={content} />

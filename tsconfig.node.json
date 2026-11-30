@@ -19,6 +19,8 @@
     "src/routes/paths.ts",
     "src/content/services.ts",
     "src/content/projects.ts",
+    "src/seo/site.ts",
+    "src/seo/sitemap.ts",
     "api"
   ]
 }
