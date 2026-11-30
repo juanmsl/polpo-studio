@@ -1,3 +1,4 @@
+import { casePagesEn } from './case-pages.en';
 import { servicePagesEn } from './service-pages.en';
 
 import type { Translation } from './es';
@@ -255,6 +256,33 @@ export const en: Translation = {
       },
     ],
   },
+  projectsPage: {
+    label: 'Projects',
+    title: 'Ideas that already have a shape.',
+    intro: 'Websites, stores, apps and platforms. Each one started as a one-sentence idea.',
+    metaTitle: 'Projects — Polpo Studio',
+    count_one: '{{count}} project',
+    count_other: '{{count}} projects',
+    yoursLabel: 'Your project',
+    yoursTitle: 'This space is waiting for your idea.',
+    yoursText: 'Tell us what you want to build and we’ll make it real together.',
+    ctaTitle: 'Got an idea?',
+    ctaText: 'Write it down and we’ll reply in less than 24 hours.',
+  },
+  casePage: {
+    eyebrow: 'Projects',
+    badge: 'Example case',
+    metaTitle: '{{name}} (example case) — Polpo Studio',
+    visualLabel: 'Project view',
+    data: { client: 'Client', services: 'Services', duration: 'Duration', year: 'Year' },
+    challengeLabel: '01 — The challenge',
+    solutionLabel: '02 — The solution',
+    builtLabel: '03 — What we built',
+    note: 'Example case to show the page structure; it will be replaced with real projects and their measured results.',
+    nextLabel: 'Next project',
+    back: 'Back to projects',
+  },
+  casePages: casePagesEn,
   processSection: {
     id: 'process',
     label: '03 — Process',

@@ -1,3 +1,4 @@
+import { casePagesEs } from './case-pages.es';
 import { servicePagesEs } from './service-pages.es';
 
 export const es = {
@@ -255,6 +256,33 @@ export const es = {
       },
     ],
   },
+  projectsPage: {
+    label: 'Proyectos',
+    title: 'Ideas que ya tienen forma.',
+    intro: 'Sitios, tiendas, apps y plataformas. Cada uno empezó como una idea en una frase.',
+    metaTitle: 'Proyectos — Polpo Studio',
+    count_one: '{{count}} proyecto',
+    count_other: '{{count}} proyectos',
+    yoursLabel: 'Tu proyecto',
+    yoursTitle: 'Este espacio está esperando tu idea.',
+    yoursText: 'Cuéntanos qué quieres construir y lo hacemos realidad juntos.',
+    ctaTitle: '¿Tienes una idea?',
+    ctaText: 'Escríbela y te respondemos en menos de 24 horas.',
+  },
+  casePage: {
+    eyebrow: 'Proyectos',
+    badge: 'Caso de ejemplo',
+    metaTitle: '{{name}} (caso de ejemplo) — Polpo Studio',
+    visualLabel: 'Vista del proyecto',
+    data: { client: 'Cliente', services: 'Servicios', duration: 'Duración', year: 'Año' },
+    challengeLabel: '01 — El reto',
+    solutionLabel: '02 — La solución',
+    builtLabel: '03 — Lo que construimos',
+    note: 'Caso de ejemplo para mostrar la estructura de la página; se reemplazará por proyectos reales con sus resultados medidos.',
+    nextLabel: 'Siguiente proyecto',
+    back: 'Volver a proyectos',
+  },
+  casePages: casePagesEs,
   processSection: {
     id: 'proceso',
     label: '03 — Proceso',

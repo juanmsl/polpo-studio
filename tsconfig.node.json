@@ -18,6 +18,7 @@
     "src/i18n/config.ts",
     "src/routes/paths.ts",
     "src/content/services.ts",
+    "src/content/projects.ts",
     "api"
   ]
 }

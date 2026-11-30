@@ -4,12 +4,10 @@ import type { Language } from '../i18n/config';
  * The 8 services, in the order of the landing list and the "SERVICIOS / 0N" numbering.
  * Texts live in the locales (servicesSection.items[n] and servicePages[n]); this table holds what is not text.
  */
-export type ProjectSlug = 'tostadora-andina' | 'ruta' | 'atlas';
-
 type Service = {
   slugs: Record<Language, string>;
   /** Example cases shown in "Proyectos relacionados". */
-  related: [ProjectSlug, ProjectSlug];
+  related: [string, string];
 };
 
 export const SERVICES: ReadonlyArray<Service> = [

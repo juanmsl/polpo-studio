@@ -1,5 +1,6 @@
 import { generatePath } from 'react-router';
 
+import { PROJECTS } from '../content/projects';
 import { SERVICES } from '../content/services';
 
 import type { Language } from '../i18n/config';
@@ -25,6 +26,8 @@ export const ROUTE_FILES: Partial<Record<RouteId, string>> = {
   home: 'pages/home-page.tsx',
   services: 'pages/services-page.tsx',
   service: 'pages/service-page.tsx',
+  projects: 'pages/projects-page.tsx',
+  project: 'pages/case-page.tsx',
   contact: 'pages/contact-page.tsx',
 };
 
@@ -44,7 +47,10 @@ export const getPath = (routeId: RouteId, language: Language, params: Record<str
 };
 
 /* Values of the dynamic segment (:slug) per route and language, in the same order in every language. */
+const PROJECT_SLUGS = PROJECTS.map(project => project.slug);
+
 const ROUTE_SLUGS: Partial<Record<RouteId, Record<Language, Array<string>>>> = {
+  project: { es: PROJECT_SLUGS, en: PROJECT_SLUGS },
   service: {
     es: SERVICES.map(service => service.slugs.es),
     en: SERVICES.map(service => service.slugs.en),

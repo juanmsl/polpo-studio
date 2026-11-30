@@ -1,21 +1,16 @@
 import { Typography } from 'polpo/components';
-import { useId, useState } from 'react';
-import { flushSync } from 'react-dom';
+import { useId } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { PROJECT_META, ProjectCard, type ProjectFilter, type ProjectItem } from './project-card';
+import { ProjectCard } from './project-card';
+import { ProjectFilters, useProjectFilter } from './project-filters';
 
 import { buttonClasses } from '@/components/ui/button-styles';
 import { SectionLabel } from '@/components/ui/section-label';
 import { useLanguage } from '@/hooks/use-language';
 import { revealIndex, useReveal } from '@/hooks/use-reveal';
-import { cn } from '@/lib/cn';
 import { getPath } from '@/routes/paths';
-
-type Filter = 'all' | ProjectFilter;
-
-const FILTERS: Array<Filter> = ['all', 'web', 'app', 'ecommerce', 'platform'];
 
 /** 02 · Proyectos: header with filters, featured project + two, and "Ver todos". */
 export const ProjectsSection = () => {
@@ -23,28 +18,8 @@ export const ProjectsSection = () => {
   const { language } = useLanguage();
   const ref = useReveal<HTMLDivElement>();
   const titleId = useId();
-  const [filter, setFilter] = useState<Filter>('all');
-  const items = t('projectsSection.items', { returnObjects: true }) as Array<ProjectItem>;
-  const visible = items.filter(item => filter === 'all' || PROJECT_META[item.slug]?.filters.includes(filter));
+  const { filter, changeFilter, items, visible } = useProjectFilter();
   const [featured, ...rest] = visible;
-
-  // Cards move to their new place with a view transition (300 ms); instant without support or with reduced motion.
-  const changeFilter = (option: Filter) => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (!document.startViewTransition || reducedMotion) {
-      setFilter(option);
-
-      return;
-    }
-
-    document.documentElement.dataset.transition = 'projects';
-    const transition = document.startViewTransition(() => flushSync(() => setFilter(option)));
-
-    void transition.finished.finally(() => {
-      delete document.documentElement.dataset.transition;
-    });
-  };
 
   return (
     <section
@@ -69,29 +44,7 @@ export const ProjectsSection = () => {
               <span className='hidden lg:inline'>{t('projectsSection.intro')}</span>
             </Typography>
           </div>
-          <ul
-            aria-label={t('projectsSection.filtersLabel')}
-            className='reveal -mx-(--page-gutter) flex gap-2 overflow-x-auto px-(--page-gutter) py-2 [scrollbar-width:none] lg:mx-0 lg:overflow-visible lg:px-0 lg:py-0'
-            style={revealIndex(1)}
-          >
-            {FILTERS.map(option => (
-              <li key={option} className='shrink-0'>
-                <button
-                  type='button'
-                  aria-pressed={filter === option}
-                  onClick={() => changeFilter(option)}
-                  className={cn(
-                    'touch-target flex rounded-pill border px-3 py-1.5 font-code text-small leading-4 whitespace-nowrap transition-colors duration-(--duration-fast)',
-                    filter === option
-                      ? 'border-accent-ui/70 bg-accent-ui/14 text-accent-text'
-                      : 'border-border text-foreground-soft hover:text-foreground',
-                  )}
-                >
-                  {t(`projectsSection.filters.${option}`)}
-                </button>
-              </li>
-            ))}
-          </ul>
+          <ProjectFilters filter={filter} onChange={changeFilter} className='reveal' style={revealIndex(1)} />
         </div>
 
         <div className='mt-7 grid gap-8 lg:mt-14 lg:grid-cols-[minmax(0,760fr)_minmax(0,472fr)] lg:gap-4'>

@@ -30,7 +30,7 @@ export const PageIntro = ({ label, title, intro, titleClassName, children }: Pag
         variant='hero'
         as='h1'
         noPadding
-        className={cn('reveal m-0 max-w-[62.5rem] text-balance', titleClassName)}
+        className={cn('reveal m-0 max-w-[62.5rem] text-balance lg:text-wrap', titleClassName)}
         style={revealIndex(1)}
       >
         {title}

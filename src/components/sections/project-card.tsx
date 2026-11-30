@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import { ProjectVisual, type ProjectKind } from './project-visual';
+import { ProjectVisual } from './project-visual';
 
+import { getProjectIndex, PROJECTS } from '@/content/projects';
 import { useLanguage } from '@/hooks/use-language';
 import { cn } from '@/lib/cn';
 import { getPath } from '@/routes/paths';
@@ -16,26 +17,18 @@ export type ProjectItem = {
   services: string;
 };
 
-export type ProjectFilter = 'web' | 'app' | 'ecommerce' | 'platform';
-
-/* Example projects: kind of thumbnail and the filters each one belongs to. */
-export const PROJECT_META: Record<string, { kind: ProjectKind; filters: Array<ProjectFilter> }> = {
-  'tostadora-andina': { kind: 'web', filters: ['web', 'ecommerce'] },
-  ruta: { kind: 'app', filters: ['app'] },
-  atlas: { kind: 'platform', filters: ['platform'] },
-};
-
 const VISUAL_SIZE = {
   featured: 'aspect-[342/180] lg:aspect-auto lg:h-[32.5rem]',
   small: 'aspect-[342/180] lg:aspect-auto lg:h-[13.0625rem]',
   related: 'aspect-[342/180] md:aspect-[620/340]',
+  grid: 'aspect-[342/200] md:aspect-[620/400]',
 };
 
 type ProjectCardProps = {
   project: ProjectItem;
   /** Varies the thumbnail's ribbon. */
   index: number;
-  /** featured / small: landing and Proyectos; related: two equal cards with the short name, without services. */
+  /** featured / small: landing; grid: Proyectos page; related: two equal cards with the short name, no services. */
   size: keyof typeof VISUAL_SIZE;
 };
 
@@ -43,7 +36,7 @@ type ProjectCardProps = {
 export const ProjectCard = ({ project, index, size }: ProjectCardProps) => {
   const { t } = useTranslation();
   const { language } = useLanguage();
-  const meta = PROJECT_META[project.slug];
+  const meta = PROJECTS[getProjectIndex(project.slug)];
   const href = getPath('project', language, { slug: project.slug });
   const isRelated = size === 'related';
 
