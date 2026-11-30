@@ -8,9 +8,10 @@ export type CookieConsent = 'all' | 'necessary';
 
 const STORAGE_KEY = 'polpo:cookies';
 
-type State = { consent: CookieConsent | null; isOpen: boolean };
+/** `isConfiguring`: the notice opens straight in the "Configurar" state (two switches). */
+type State = { consent: CookieConsent | null; isOpen: boolean; isConfiguring: boolean };
 
-let state: State = { consent: null, isOpen: false };
+let state: State = { consent: null, isOpen: false, isConfiguring: false };
 let isLoaded = false;
 const listeners = new Set<() => void>();
 
@@ -30,9 +31,9 @@ const load = () => {
     const stored = localStorage.getItem(STORAGE_KEY);
     const consent = stored === 'all' || stored === 'necessary' ? stored : null;
 
-    state = { consent, isOpen: consent === null };
+    state = { consent, isOpen: consent === null, isConfiguring: false };
   } catch {
-    state = { consent: null, isOpen: true };
+    state = { consent: null, isOpen: true, isConfiguring: false };
   }
 };
 
@@ -43,7 +44,7 @@ const subscribe = (listener: () => void) => {
   return () => listeners.delete(listener);
 };
 
-const SERVER_STATE: State = { consent: null, isOpen: false };
+const SERVER_STATE: State = { consent: null, isOpen: false, isConfiguring: false };
 
 /** Consent and whether the notice is open. On the server (prerender) the notice is closed. */
 export const useCookieConsent = () =>
@@ -61,5 +62,5 @@ export const saveCookieConsent = (consent: CookieConsent) => {
   emit({ consent, isOpen: false });
 };
 
-/** Opens the notice again so the visitor can change their choice. */
-export const openCookieNotice = () => emit({ isOpen: true });
+/** Opens the notice again in its "Configurar" state so the visitor can change their choice. */
+export const openCookiePreferences = () => emit({ isOpen: true, isConfiguring: true });

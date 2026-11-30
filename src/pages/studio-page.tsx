@@ -208,7 +208,6 @@ const StudioPage = () => {
           title={t('studioPage.ctaTitle')}
           text={t('studioPage.ctaText')}
           idea={t('hero.suggestions', { returnObjects: true })[0]}
-          withLines={false}
         />
       </main>
     </>

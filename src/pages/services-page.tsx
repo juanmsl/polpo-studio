@@ -6,9 +6,10 @@ import { Link } from 'react-router';
 import { PageCta } from '@/components/inner/page-cta';
 import { PageIntro } from '@/components/inner/page-intro';
 import { Ribbon } from '@/components/lines/ribbon';
+import { buttonClasses } from '@/components/ui/button-styles';
 import { Chip } from '@/components/ui/chip';
 import { SectionLabel } from '@/components/ui/section-label';
-import { SERVICES } from '@/content/services';
+import { COMBOS, PACKAGE_PARAM, SERVICES } from '@/content/services';
 import { useLanguage } from '@/hooks/use-language';
 import { revealIndex, useReveal } from '@/hooks/use-reveal';
 import { getPath, type RouteHandle } from '@/routes/paths';
@@ -17,13 +18,6 @@ export const handle: RouteHandle = { routeId: 'services' };
 
 type ServiceSummary = { title: string; tags: Array<string> };
 type Combo = { title: string; description: string };
-
-/* Services in each frequent combination (indexes into SERVICES). */
-const COMBO_SERVICES = [
-  [0, 1, 3],
-  [2, 5, 6],
-  [2, 3, 7],
-];
 
 /* The two landing tags each card shows (as in the design). */
 const CARD_TAGS = [
@@ -121,17 +115,24 @@ const Combos = () => {
               </h3>
               <p className='m-0 text-label leading-[1.375rem] text-foreground-soft'>{combo.description}</p>
               <ul className='flex flex-col gap-1.5 pt-1.5'>
-                {COMBO_SERVICES[comboIndex].map(serviceIndex => (
+                {COMBOS[comboIndex].services.map(serviceIndex => (
                   <li key={serviceIndex}>
                     <Link
                       to={getPath('service', language, { slug: SERVICES[serviceIndex].slugs[language] })}
-                      className='font-code text-small leading-4 tracking-[0.06em] transition-colors duration-(--duration-fast) hover:text-accent-text'
+                      className='font-code text-small leading-4 tracking-[0.06em] underline-offset-2 transition-colors duration-(--duration-fast) hover:text-accent-2-text hover:underline focus-visible:text-accent-2-text focus-visible:underline'
                     >
                       → {number(serviceIndex)} {shortNames[serviceIndex]}
                     </Link>
                   </li>
                 ))}
               </ul>
+              <Link
+                to={`${getPath('contact', language)}?${new URLSearchParams({ [PACKAGE_PARAM[language]]: COMBOS[comboIndex].slugs[language] })}`}
+                className={buttonClasses('text', 'self-start')}
+              >
+                {t('servicesPage.startPackage')}
+                <span aria-hidden>→</span>
+              </Link>
             </li>
           ))}
         </ul>
@@ -157,7 +158,6 @@ const ServicesPage = () => {
           title={t('servicesPage.ctaTitle')}
           text={t('servicesPage.ctaText')}
           idea={t('hero.suggestions', { returnObjects: true })[0]}
-          withLines={false}
         />
       </main>
     </>

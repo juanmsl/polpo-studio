@@ -81,7 +81,6 @@ const ProjectsPage = () => {
           title={t('projectsPage.ctaTitle')}
           text={t('projectsPage.ctaText')}
           idea={t('hero.suggestions', { returnObjects: true })[0]}
-          withLines={false}
         />
       </main>
     </>

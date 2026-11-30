@@ -8,6 +8,7 @@ import { ConvergingLines } from '@/components/lines/converging-lines';
 import { LineBackground } from '@/components/lines/line-background';
 import { buttonClasses } from '@/components/ui/button-styles';
 import { SectionLabel } from '@/components/ui/section-label';
+import { getComboIndex, PACKAGE_PARAM } from '@/content/services';
 import { useLanguage } from '@/hooks/use-language';
 import { revealIndex, useReveal } from '@/hooks/use-reveal';
 import { cn } from '@/lib/cn';
@@ -106,7 +107,10 @@ export const ContactSection = ({ variant = 'section' }: ContactSectionProps) => 
   const budgetOptions = t('contactSection.budgetOptions', { returnObjects: true }) as Array<string>;
   const launchOptions = t('contactSection.launchOptions', { returnObjects: true }) as Array<string>;
   const sectionId = t('contactSection.id');
-  const ideaFromBanner = searchParams.get('idea')?.trim() ?? '';
+  // The idea comes from the banner terminal (?idea=…) or a frequent combination (?paquete=… / ?package=…).
+  const comboIndex = getComboIndex(searchParams.get(PACKAGE_PARAM.es) ?? searchParams.get(PACKAGE_PARAM.en));
+  const comboIdeas = t('servicesPage.combos', { returnObjects: true });
+  const ideaFromBanner = searchParams.get('idea')?.trim() || (comboIdeas[comboIndex]?.idea ?? '');
 
   const {
     register,
@@ -125,7 +129,7 @@ export const ContactSection = ({ variant = 'section' }: ContactSectionProps) => 
   const allProjectOptions =
     ideaFromBanner && !projectOptions.includes(ideaFromBanner) ? [ideaFromBanner, ...projectOptions] : projectOptions;
 
-  // The banner terminal sends the visitor here (?idea=…#contacto): prefill and scroll.
+  // The banner terminal or a combination sends the visitor here: prefill and scroll.
   useEffect(() => {
     if (ideaFromBanner) {
       setValue('project', ideaFromBanner);

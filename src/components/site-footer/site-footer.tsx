@@ -5,6 +5,8 @@ import { NAV_ITEMS } from '@/components/site-header/nav-items';
 import { SERVICES } from '@/content/services';
 import { useLanguage } from '@/hooks/use-language';
 import { LANGUAGES } from '@/i18n/config';
+import { cn } from '@/lib/cn';
+import { openCookiePreferences } from '@/lib/cookie-consent';
 import { getPath } from '@/routes/paths';
 import { useAlternatePath } from '@/routes/use-alternate-path';
 
@@ -107,27 +109,30 @@ export const SiteFooter = () => {
             ))}
           </ul>
         </div>
+        <nav aria-label={t('legal.footerColumn')} className='flex flex-col gap-3'>
+          <p className={columnTitle}>{t('legal.footerColumn')}</p>
+          <ul className='flex flex-col gap-3'>
+            <li>
+              <Link to={getPath('privacy', language)} className={linkClass}>
+                {t('legal.footerPrivacy')}
+              </Link>
+            </li>
+            <li>
+              <Link to={getPath('terms', language)} className={linkClass}>
+                {t('legal.footerTerms')}
+              </Link>
+            </li>
+            <li>
+              <button type='button' onClick={openCookiePreferences} className={cn(linkClass, 'text-left')}>
+                {t('legal.footerCookies')}
+              </button>
+            </li>
+          </ul>
+        </nav>
       </div>
 
       <div className='mt-12 flex flex-col gap-3 border-t border-border pt-6 font-code text-small leading-4 tracking-[0.06em] lg:flex-row lg:items-center lg:justify-between'>
-        <div className='flex flex-col gap-3 text-foreground-soft md:flex-row md:items-center md:gap-5'>
-          <p className='m-0'>{t('footer.copyright')}</p>
-          <p className='m-0 flex items-center gap-1.5'>
-            <Link
-              to={getPath('privacy', language)}
-              className='transition-colors duration-(--duration-fast) hover:text-foreground'
-            >
-              {t('legal.footerPrivacy')}
-            </Link>
-            <span aria-hidden>·</span>
-            <Link
-              to={getPath('terms', language)}
-              className='transition-colors duration-(--duration-fast) hover:text-foreground'
-            >
-              {t('legal.footerTerms')}
-            </Link>
-          </p>
-        </div>
+        <p className='m-0 text-foreground-soft'>{t('footer.copyright')}</p>
         <div className='flex items-center gap-3 lg:contents'>
           <p className='m-0 flex items-center gap-1.5'>
             {LANGUAGES.map((code, index) => (

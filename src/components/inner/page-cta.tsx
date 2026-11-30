@@ -12,12 +12,10 @@ type PageCtaProps = {
   text?: string;
   /** Idea typed in the terminal's placeholder, e.g. "una tienda online". */
   idea: string;
-  /** Field of lines on the right (service pages); the listing pages' cards are plain. */
-  withLines?: boolean;
 };
 
 /** "Llamado a la acción" of the inner pages: card with title, text, the idea terminal and a field of lines. */
-export const PageCta = ({ title, text, idea, withLines = true }: PageCtaProps) => {
+export const PageCta = ({ title, text, idea }: PageCtaProps) => {
   const { t } = useTranslation();
   const titleId = useId();
   const ref = useReveal<HTMLDivElement>();
@@ -30,9 +28,7 @@ export const PageCta = ({ title, text, idea, withLines = true }: PageCtaProps) =
         data-reveal
         className='relative isolate flex flex-col gap-4 overflow-hidden rounded-[1.25rem] border border-accent-ui bg-surface p-6 md:gap-6 md:rounded-[1.75rem] md:p-10 lg:p-14'
       >
-        {withLines && (
-          <FieldLines className='-z-10 hidden [mask-image:linear-gradient(to_right,transparent_42%,black_70%)] md:block' />
-        )}
+        <FieldLines className='-z-10 hidden [mask-image:linear-gradient(to_right,transparent_42%,black_70%)] md:block' />
         <Typography
           variant='header1'
           as='h2'

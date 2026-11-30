@@ -1,25 +1,13 @@
 import { Typography } from 'polpo/components';
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { TangledLines } from './tangled-lines';
 
 import { buttonClasses } from '@/components/ui/button-styles';
 
-/** Short reference to quote when writing to us, e.g. "7F3A‑21". */
-const createRef = () => {
-  const hex = Math.floor(Math.random() * 0xffff)
-    .toString(16)
-    .toUpperCase()
-    .padStart(4, '0');
-
-  return `${hex}‑${String(Math.floor(Math.random() * 100)).padStart(2, '0')}`;
-};
-
 /** 500 (Figma 08 · Páginas de error): the lines got tangled; retry or write to us. */
 export const ServerError = () => {
   const { t } = useTranslation();
-  const [ref] = useState(createRef);
   const email = t('contactSection.direct.email');
 
   return (
@@ -31,7 +19,7 @@ export const ServerError = () => {
         <div className='flex w-full flex-col gap-12 px-(--page-gutter) pt-28 pb-16 lg:flex-row lg:items-center lg:justify-between lg:pt-24'>
           <div className='flex flex-col items-start gap-5 lg:max-w-[37.5rem] lg:gap-6'>
             <p className='m-0 font-code text-small leading-4 tracking-[0.06em] text-accent-text uppercase'>
-              {t('serverError.eyebrow', { ref })}
+              {t('serverError.eyebrow')}
             </p>
             <Typography variant='header1' as='h1' noPadding className='m-0'>
               {t('serverError.title')}
@@ -49,7 +37,7 @@ export const ServerError = () => {
                 {t('serverError.retry')}
               </button>
               <a
-                href={`mailto:${email}?subject=${encodeURIComponent(`Error 500 · ${ref}`)}`}
+                href={`mailto:${email}?subject=${encodeURIComponent('Error 500')}`}
                 className={buttonClasses('secondary')}
               >
                 {t('serverError.write')}

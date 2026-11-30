@@ -88,6 +88,8 @@
   /* Scheme-aware aliases: use these in UI so contrast holds in light mode. */
   --color-accent-text: light-dark(var(--palette-accent-deep), var(--palette-accent-soft));
   --color-accent-ui: light-dark(var(--palette-accent-deep), var(--palette-accent));
+  /* Accent-2 as a text color (hover of the combination links); the light end is the darkened gradient end. */
+  --color-accent-2-text: light-dark(var(--palette-gradient-end-light), var(--palette-accent-2));
 
   /*
    * Headline accent gradient ("idea."), see docs/DESIGN.md › Banner.
