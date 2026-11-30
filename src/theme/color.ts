@@ -93,6 +93,8 @@ export const relativeLuminance = (hex: string) => {
 export type CustomPalette = {
   accent: string;
   gradientEndLight: string;
+  accent2TextSurface: string;
+  accent2TextBackground: string;
   accent2: string;
   accentSoft: string;
   accentDeep: string;
@@ -115,6 +117,7 @@ const deriveAccent2 = ({ h, s, l }: Hsl) => {
 };
 
 const LIGHT_BACKGROUND = '#f6f4fb';
+const LIGHT_SURFACE = '#ffffff';
 
 const contrastRatio = (a: string, b: string) => {
   const [lighter, darker] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x);
@@ -122,13 +125,17 @@ const contrastRatio = (a: string, b: string) => {
   return (lighter + 0.05) / (darker + 0.05);
 };
 
-/** Light-mode end of the headline gradient: accent-2/accent-deep 50/50, darkened (×0.97) to reach 3:1. */
-const deriveGradientEndLight = (accent2: string, accentDeep: string) => {
+/*
+ * Accent-2 as a light-mode text color (docs/SYSTEM-DESIGN.md › Acento-2 como color de texto):
+ * accent-2/accent-deep 50/50, darkened (×0.97 per channel) until it reaches `ratio` against `against`.
+ * 3:1 on the background is the headline gradient end; 4.5:1 is normal text (links, hovers).
+ */
+const deriveLightText = (accent2: string, accentDeep: string, against: string, ratio: number) => {
   const a = hexToRgb(accent2);
   const b = hexToRgb(accentDeep);
   let rgb = a.map((channel, index) => (channel + b[index]) / 2) as Rgb;
 
-  while (contrastRatio(rgbToHex(rgb), LIGHT_BACKGROUND) < 3 && rgb.some(channel => channel > 1)) {
+  while (contrastRatio(rgbToHex(rgb), against) < ratio && rgb.some(channel => channel > 1)) {
     rgb = rgb.map(channel => channel * 0.97) as Rgb;
   }
 
@@ -145,7 +152,9 @@ export const derivePalette = (input: string): CustomPalette => {
   return {
     accent,
     accent2,
-    gradientEndLight: deriveGradientEndLight(accent2, accentDeep),
+    gradientEndLight: deriveLightText(accent2, accentDeep, LIGHT_BACKGROUND, 3),
+    accent2TextSurface: deriveLightText(accent2, accentDeep, LIGHT_SURFACE, 4.5),
+    accent2TextBackground: deriveLightText(accent2, accentDeep, LIGHT_BACKGROUND, 4.5),
     accentSoft: hslToHex({ ...hsl, l: 82 }),
     accentDeep,
     lineDeep: hslToHex({ h: hsl.h - 15, s: hsl.s, l: Math.max(30, hsl.l - 12) }),

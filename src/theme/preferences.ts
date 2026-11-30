@@ -35,6 +35,8 @@ const CUSTOM_PROPERTIES: Record<keyof CustomPalette, string> = {
   accent: 'accent',
   accent2: 'accent-2',
   gradientEndLight: 'gradient-end-light',
+  accent2TextSurface: 'accent-2-text-surface',
+  accent2TextBackground: 'accent-2-text-background',
   accentSoft: 'accent-soft',
   accentDeep: 'accent-deep',
   onAccent: 'on-accent',
@@ -164,8 +166,24 @@ function onStorage(event: StorageEvent) {
   }
 }
 
+/** A custom tone saved before a palette token existed gets derived again from its accent. */
+const upgradeStoredCustomPalette = () => {
+  const root = document.documentElement;
+  const accent = root.style.getPropertyValue('--palette-accent').trim();
+  const isMissing = (Object.values(CUSTOM_PROPERTIES) as Array<string>).some(
+    name => !root.style.getPropertyValue(`--palette-${name}`),
+  );
+
+  if (root.dataset.palette === 'custom' && accent && isMissing) {
+    storeCustomPalette(derivePalette(accent));
+  }
+};
+
 const getSnapshot = () => {
-  state ??= readState();
+  if (!state) {
+    upgradeStoredCustomPalette();
+    state = readState();
+  }
 
   return state;
 };
@@ -198,8 +216,7 @@ export const setPalette = (palette: Exclude<PaletteId, 'custom'>) => {
   emit();
 };
 
-export const setCustomColor = (hex: string) => {
-  const palette = derivePalette(hex);
+function storeCustomPalette(palette: CustomPalette) {
   const stored = Object.fromEntries(
     (Object.keys(CUSTOM_PROPERTIES) as Array<keyof CustomPalette>).map(key => [CUSTOM_PROPERTIES[key], palette[key]]),
   );
@@ -208,6 +225,10 @@ export const setCustomColor = (hex: string) => {
   applyCustomPalette(palette);
   storage.set(STORAGE_KEYS.palette, 'custom');
   storage.set(STORAGE_KEYS.customPalette, JSON.stringify(stored));
+}
+
+export const setCustomColor = (hex: string) => {
+  storeCustomPalette(derivePalette(hex));
   emit();
 };
 

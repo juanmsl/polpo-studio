@@ -20,6 +20,8 @@
   --palette-on-accent: #ffffff;
   --palette-line-deep: #4f46e5;
   --palette-gradient-end-light: #b25af3;
+  --palette-accent-2-text-surface: #9e4fd7;
+  --palette-accent-2-text-background: #944bca;
 }
 
 :root[data-palette='lime'] {
@@ -30,6 +32,8 @@
   --palette-on-accent: #050505;
   --palette-line-deep: #0f766e;
   --palette-gradient-end-light: #3d9c55;
+  --palette-accent-2-text-surface: #348649;
+  --palette-accent-2-text-background: #317e45;
 }
 
 :root[data-palette='coral'] {
@@ -40,6 +44,8 @@
   --palette-on-accent: #ffffff;
   --palette-line-deep: #9a3412;
   --palette-gradient-end-light: #db6f54;
+  --palette-accent-2-text-surface: #b65d46;
+  --palette-accent-2-text-background: #ab5742;
 }
 
 :root[data-palette='cyan'] {
@@ -50,6 +56,8 @@
   --palette-on-accent: #050505;
   --palette-line-deep: #1e3a8a;
   --palette-gradient-end-light: #228ad4;
+  --palette-accent-2-text-surface: #1e7abc;
+  --palette-accent-2-text-background: #1c73b1;
 }
 
 :root[data-palette='amber'] {
@@ -60,6 +68,8 @@
   --palette-on-accent: #050505;
   --palette-line-deep: #b45309;
   --palette-gradient-end-light: #e45e25;
+  --palette-accent-2-text-surface: #c45020;
+  --palette-accent-2-text-background: #b84c1e;
 }
 
 @theme static {
@@ -88,8 +98,12 @@
   /* Scheme-aware aliases: use these in UI so contrast holds in light mode. */
   --color-accent-text: light-dark(var(--palette-accent-deep), var(--palette-accent-soft));
   --color-accent-ui: light-dark(var(--palette-accent-deep), var(--palette-accent));
-  /* Accent-2 as a text color (hover of the combination links); the light end is the darkened gradient end. */
-  --color-accent-2-text: light-dark(var(--palette-gradient-end-light), var(--palette-accent-2));
+  /*
+   * Accent-2 as a text color (links, hovers), docs/SYSTEM-DESIGN.md › Acento-2 como color de texto.
+   * Light mode: 4.5:1 against the page background; inside `bg-surface` cards it switches to the surface value
+   * (base.css).
+   */
+  --color-accent-2-text: light-dark(var(--palette-accent-2-text-background), var(--palette-accent-2));
 
   /*
    * Headline accent gradient ("idea."), see docs/DESIGN.md › Banner.

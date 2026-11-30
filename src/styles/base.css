@@ -27,6 +27,11 @@
 }
 
 @layer base {
+  /* Accent-2 text on cards: 4.5:1 against the surface instead of the page background (tokens.css). */
+  .bg-surface {
+    --color-accent-2-text: light-dark(var(--palette-accent-2-text-surface), var(--palette-accent-2));
+  }
+
   /*
    * Color scheme: follows the system by default.
    * The theme bar overrides it through <meta name="color-scheme"> (see src/theme/theme-script.ts),
