@@ -8,13 +8,13 @@ import { StrandsBand } from '@/components/lines/strands-band';
 import { buttonClasses } from '@/components/ui/button-styles';
 import { Chip } from '@/components/ui/chip';
 import { SectionLabel } from '@/components/ui/section-label';
+import { SERVICES } from '@/content/services';
 import { useLanguage } from '@/hooks/use-language';
 import { revealIndex, useReveal } from '@/hooks/use-reveal';
 import { cn } from '@/lib/cn';
 import { getPath } from '@/routes/paths';
 
 type ServiceItem = {
-  slug: string;
   title: string;
   titleShort: string;
   description: string;
@@ -78,11 +78,11 @@ export const ServicesSection = () => {
             const isDimmed = openIndex !== null && !isOpen;
             const number = String(index + 1).padStart(2, '0');
             const panelId = `${baseId}-panel-${index}`;
-            const serviceHref = getPath('service', language, { slug: item.slug });
+            const serviceHref = getPath('service', language, { slug: SERVICES[index].slugs[language] });
 
             return (
               <li
-                key={item.slug}
+                key={SERVICES[index].slugs.es}
                 onPointerEnter={onPointerEnter(index)}
                 className={cn(
                   'service-row reveal border',

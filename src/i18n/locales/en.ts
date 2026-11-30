@@ -1,3 +1,5 @@
+import { servicePagesEn } from './service-pages.en';
+
 import type { Translation } from './es';
 
 export const en: Translation = {
@@ -116,7 +118,6 @@ export const en: Translation = {
     closingCta: 'Write my idea',
     items: [
       {
-        slug: 'digital-strategy',
         title: 'Digital strategy and consulting',
         titleShort: 'Strategy and consulting',
         description: 'We define what to build, for whom and why, before writing a single line of code.',
@@ -124,7 +125,6 @@ export const en: Translation = {
         projects: 'See strategy projects',
       },
       {
-        slug: 'web-design',
         title: 'Website design',
         titleShort: 'Website design',
         description: 'Sites with identity, easy to navigate and designed to turn visits into clients.',
@@ -132,7 +132,6 @@ export const en: Translation = {
         projects: 'See web design projects',
       },
       {
-        slug: 'ux-ui',
         title: 'Experience and interfaces (UX/UI)',
         titleShort: 'Experience and interfaces',
         description: 'We research, prototype and test until using it feels natural.',
@@ -140,7 +139,6 @@ export const en: Translation = {
         projects: 'See UX/UI projects',
       },
       {
-        slug: 'web-development',
         title: 'Custom web development',
         titleShort: 'Custom web development',
         description: 'Fast, scalable and easy-to-maintain sites and platforms, built with modern technology.',
@@ -148,7 +146,6 @@ export const en: Translation = {
         projects: 'See development projects',
       },
       {
-        slug: 'apps-and-platforms',
         title: 'Digital apps and platforms',
         titleShort: 'Apps and platforms',
         description: 'Web and mobile products with accounts, dashboards and their own business logic.',
@@ -156,7 +153,6 @@ export const en: Translation = {
         projects: 'See app projects',
       },
       {
-        slug: 'e-commerce',
         title: 'E‑commerce',
         titleShort: 'E‑commerce',
         description: 'Stores that sell: catalog, payments, shipping and inventory, all connected.',
@@ -164,7 +160,6 @@ export const en: Translation = {
         projects: 'See e‑commerce projects',
       },
       {
-        slug: 'integrations',
         title: 'Integrations and technology solutions',
         titleShort: 'Integrations',
         description: 'We connect your tools: CRM, ERP, APIs and automations that save hours.',
@@ -172,7 +167,6 @@ export const en: Translation = {
         projects: 'See integration projects',
       },
       {
-        slug: 'maintenance-and-evolution',
         title: 'Maintenance and evolution',
         titleShort: 'Maintenance and evolution',
         description: 'We stay with your product after launch with support, improvements and metrics.',
@@ -181,6 +175,20 @@ export const en: Translation = {
       },
     ],
   },
+  servicePage: {
+    eyebrow: 'Services',
+    metaTitle: '{{title}} — Polpo Studio',
+    start: 'Start a project',
+    includedLabel: 'What’s included',
+    processLabel: 'How we work on it',
+    relatedLabel: 'Related projects',
+    viewAll: 'See all',
+    faqLabel: 'Frequently asked questions',
+    faqTitle: 'What people usually ask us.',
+    ctaText: 'Write your idea and we’ll reply in less than 24 hours.',
+    armLabel: 'arm',
+  },
+  servicePages: servicePagesEn,
   projectsSection: {
     id: 'projects',
     label: '02 — Projects',
@@ -197,6 +205,7 @@ export const en: Translation = {
     items: [
       {
         slug: 'tostadora-andina',
+        nameShort: 'Tostadora Andina — coffee store',
         name: 'Tostadora Andina — specialty coffee store',
         type: 'Website + E‑commerce',
         year: '2026',
@@ -204,6 +213,7 @@ export const en: Translation = {
       },
       {
         slug: 'ruta',
+        nameShort: 'Ruta — bookings for clinics',
         name: 'Ruta — bookings for clinics',
         type: 'Mobile app',
         year: '2026',
@@ -211,6 +221,7 @@ export const en: Translation = {
       },
       {
         slug: 'atlas',
+        nameShort: 'Atlas — operations dashboard',
         name: 'Atlas — operations dashboard',
         type: 'Platform',
         year: '2026',

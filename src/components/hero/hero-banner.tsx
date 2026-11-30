@@ -99,7 +99,7 @@ export const HeroBanner = () => {
             </Typography>
 
             <div className='lg:mt-[2.875rem]'>
-              <IdeaTerminal />
+              <IdeaTerminal id={t('hero.anchor')} />
             </div>
 
             <Link

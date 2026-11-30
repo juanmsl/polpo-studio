@@ -17,6 +17,7 @@
     "prettier.config.js",
     "src/i18n/config.ts",
     "src/routes/paths.ts",
+    "src/content/services.ts",
     "api"
   ]
 }

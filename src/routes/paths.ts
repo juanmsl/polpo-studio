@@ -1,5 +1,7 @@
 import { generatePath } from 'react-router';
 
+import { SERVICES } from '../content/services';
+
 import type { Language } from '../i18n/config';
 
 /*
@@ -21,6 +23,7 @@ export type RouteId = keyof typeof ROUTE_PATHS;
 /* Route modules (relative to src/). Routes without a module are not built yet and are not registered. */
 export const ROUTE_FILES: Partial<Record<RouteId, string>> = {
   home: 'pages/home-page.tsx',
+  service: 'pages/service-page.tsx',
   contact: 'pages/contact-page.tsx',
 };
 
@@ -39,8 +42,35 @@ export const getPath = (routeId: RouteId, language: Language, params: Record<str
   return generatePath(path ? `/${language}/${path}` : `/${language}`, params);
 };
 
-/** Paths without dynamic segments, prerendered at build time. */
+/* Values of the dynamic segment (:slug) per route and language, in the same order in every language. */
+const ROUTE_SLUGS: Partial<Record<RouteId, Record<Language, Array<string>>>> = {
+  service: {
+    es: SERVICES.map(service => service.slugs.es),
+    en: SERVICES.map(service => service.slugs.en),
+  },
+};
+
+/** Params of a route translated to another language (translated slugs keep their position in ROUTE_SLUGS). */
+export const translateParams = (
+  routeId: RouteId,
+  params: Record<string, string | undefined>,
+  from: Language,
+  to: Language,
+) => {
+  const slugs = ROUTE_SLUGS[routeId];
+  const index = slugs?.[from].indexOf(params.slug ?? '') ?? -1;
+
+  return slugs && index >= 0 ? { ...params, slug: slugs[to][index] } : params;
+};
+
+/** Paths prerendered at build time: static routes plus every known slug of the dynamic ones. */
 export const getStaticPaths = (language: Language) =>
   (Object.keys(ROUTE_PATHS) as Array<RouteId>)
-    .filter(routeId => ROUTE_FILES[routeId] && !ROUTE_PATHS[routeId][language].includes(':'))
-    .map(routeId => getPath(routeId, language));
+    .filter(routeId => ROUTE_FILES[routeId])
+    .flatMap(routeId => {
+      if (!ROUTE_PATHS[routeId][language].includes(':')) {
+        return [getPath(routeId, language)];
+      }
+
+      return (ROUTE_SLUGS[routeId]?.[language] ?? []).map(slug => getPath(routeId, language, { slug }));
+    });

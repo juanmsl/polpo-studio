@@ -8,8 +8,18 @@ import { useLanguage } from '@/hooks/use-language';
 import { cn } from '@/lib/cn';
 import { getPath } from '@/routes/paths';
 
+type IdeaTerminalProps = {
+  /** Ideas typed as the placeholder (and offered as chips). Defaults to the banner suggestions. */
+  ideas?: Array<string>;
+  /** Chips with the suggestions under the field (banner only). */
+  showSuggestions?: boolean;
+  /** id of the form, used as the banner anchor. */
+  id?: string;
+  className?: string;
+};
+
 /** "$ polpo iniciar --idea" terminal: a real field; Enter opens the contact page with the idea prefilled. */
-export const IdeaTerminal = () => {
+export const IdeaTerminal = ({ ideas, showSuggestions = true, id, className }: IdeaTerminalProps) => {
   const { t } = useTranslation();
   const { language } = useLanguage();
   const navigate = useNavigate();
@@ -17,7 +27,8 @@ export const IdeaTerminal = () => {
   const inputRef = useRef<HTMLInputElement>(null);
   const [idea, setIdea] = useState('');
   const [isFocused, setIsFocused] = useState(false);
-  const suggestions = useMemo(() => t('hero.suggestions', { returnObjects: true }), [t]);
+  const bannerSuggestions = useMemo(() => t('hero.suggestions', { returnObjects: true }), [t]);
+  const suggestions = ideas ?? bannerSuggestions;
   const hint = useTypingHint(suggestions, idea === '' && !isFocused);
 
   const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -34,9 +45,9 @@ export const IdeaTerminal = () => {
   };
 
   return (
-    <div className='flex w-full flex-col gap-2.5 md:gap-[1.375rem] lg:gap-4'>
+    <div className={cn('flex w-full flex-col gap-2.5 md:gap-[1.375rem] lg:gap-4', className)}>
       <form
-        id={t('hero.anchor')}
+        id={id}
         onSubmit={onSubmit}
         className={cn(
           'flex h-13 w-full scroll-mt-40 items-center justify-between gap-3 rounded-md border border-accent-ui bg-surface pr-2 pl-4',
@@ -96,40 +107,42 @@ export const IdeaTerminal = () => {
         </button>
       </form>
 
-      <div className='flex items-center gap-2'>
-        <span aria-hidden className='hidden shrink-0 font-code text-small text-foreground-soft lg:inline'>
-          {t('hero.tryLabel')}
-        </span>
-        <ul
-          aria-label={t('hero.tryLabel')}
-          className='-mx-(--page-gutter) flex gap-2 overflow-x-auto px-(--page-gutter) py-2 [scrollbar-width:none] md:mx-0 md:py-0 md:flex-wrap md:overflow-visible md:px-0'
-        >
-          {suggestions.map(suggestion => {
-            const isActive = idea === suggestion;
+      {showSuggestions && (
+        <div className='flex items-center gap-2'>
+          <span aria-hidden className='hidden shrink-0 font-code text-small text-foreground-soft lg:inline'>
+            {t('hero.tryLabel')}
+          </span>
+          <ul
+            aria-label={t('hero.tryLabel')}
+            className='-mx-(--page-gutter) flex gap-2 overflow-x-auto px-(--page-gutter) py-2 [scrollbar-width:none] md:mx-0 md:py-0 md:flex-wrap md:overflow-visible md:px-0'
+          >
+            {suggestions.map(suggestion => {
+              const isActive = idea === suggestion;
 
-            return (
-              <li key={suggestion} className='shrink-0'>
-                <button
-                  type='button'
-                  aria-pressed={isActive}
-                  onClick={() => {
-                    setIdea(suggestion);
-                    inputRef.current?.focus();
-                  }}
-                  className={cn(
-                    'touch-target flex rounded-pill border px-3 py-1.5 font-code text-small leading-4 whitespace-nowrap transition-colors duration-(--duration-fast)',
-                    isActive
-                      ? 'border-accent-ui/70 bg-accent-ui/16 text-accent-text'
-                      : 'border-border text-foreground-soft hover:border-foreground/30 hover:text-foreground',
-                  )}
-                >
-                  {suggestion}
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+              return (
+                <li key={suggestion} className='shrink-0'>
+                  <button
+                    type='button'
+                    aria-pressed={isActive}
+                    onClick={() => {
+                      setIdea(suggestion);
+                      inputRef.current?.focus();
+                    }}
+                    className={cn(
+                      'touch-target flex rounded-pill border px-3 py-1.5 font-code text-small leading-4 whitespace-nowrap transition-colors duration-(--duration-fast)',
+                      isActive
+                        ? 'border-accent-ui/70 bg-accent-ui/16 text-accent-text'
+                        : 'border-border text-foreground-soft hover:border-foreground/30 hover:text-foreground',
+                    )}
+                  >
+                    {suggestion}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </div>
   );
 };

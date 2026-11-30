@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
 import { NAV_ITEMS } from '@/components/site-header/nav-items';
+import { SERVICES } from '@/content/services';
 import { useLanguage } from '@/hooks/use-language';
 import { LANGUAGES } from '@/i18n/config';
 import { getPath } from '@/routes/paths';
@@ -11,14 +12,11 @@ const columnTitle = 'm-0 font-code text-small leading-4 tracking-[0.06em] text-f
 const linkClass =
   'text-body leading-(--text-body--line-height) transition-colors duration-(--duration-fast) hover:text-accent-text';
 
-type ServiceItem = { slug: string };
-
 /** 06 · Pie de página: POLPO in outline, columns and the bottom bar. */
 export const SiteFooter = () => {
   const { t } = useTranslation();
   const { language, other } = useLanguage();
   const alternatePath = useAlternatePath(other);
-  const services = t('servicesSection.items', { returnObjects: true }) as Array<ServiceItem>;
   const serviceLinks = t('footer.servicesLinks', { returnObjects: true });
   const tagline = t('footer.tagline', { returnObjects: true });
   const email = t('contactSection.direct.email');
@@ -65,7 +63,10 @@ export const SiteFooter = () => {
           <ul className='flex flex-col gap-3'>
             {serviceLinks.map((label, index) => (
               <li key={label}>
-                <Link to={getPath('service', language, { slug: services[index]?.slug })} className={linkClass}>
+                <Link
+                  to={getPath('service', language, { slug: SERVICES[index]?.slugs[language] })}
+                  className={linkClass}
+                >
                   {label}
                 </Link>
               </li>

@@ -1,7 +1,9 @@
 import { useParams } from 'react-router';
 
-import { getPath } from './paths';
+import { getPath, translateParams } from './paths';
 import { useCurrentRoute } from './use-current-route';
+
+import { useLanguage } from '@/hooks/use-language';
 
 import type { Language } from '@/i18n/config';
 
@@ -9,6 +11,8 @@ import type { Language } from '@/i18n/config';
 export const useAlternatePath = (language: Language) => {
   const routeId = useCurrentRoute();
   const params = useParams();
+  const { language: current } = useLanguage();
+  const route = routeId ?? 'home';
 
-  return getPath(routeId ?? 'home', language, params);
+  return getPath(route, language, translateParams(route, params, current, language));
 };

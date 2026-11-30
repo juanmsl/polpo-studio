@@ -1,3 +1,5 @@
+import { servicePagesEs } from './service-pages.es';
+
 export const es = {
   meta: {
     title: 'Polpo Studio — Estudio digital de estrategia, diseño y desarrollo',
@@ -114,7 +116,6 @@ export const es = {
     closingCta: 'Escribir mi idea',
     items: [
       {
-        slug: 'estrategia-digital',
         title: 'Estrategia y consultoría digital',
         titleShort: 'Estrategia y consultoría',
         description: 'Definimos qué construir, para quién y por qué antes de escribir una línea de código.',
@@ -122,7 +123,6 @@ export const es = {
         projects: 'Ver proyectos de estrategia',
       },
       {
-        slug: 'diseno-web',
         title: 'Diseño de sitios web',
         titleShort: 'Diseño de sitios web',
         description: 'Sitios con identidad, claros de navegar y pensados para convertir visitas en clientes.',
@@ -130,7 +130,6 @@ export const es = {
         projects: 'Ver proyectos de diseño web',
       },
       {
-        slug: 'ux-ui',
         title: 'Experiencia e interfaces (UX/UI)',
         titleShort: 'Experiencia e interfaces',
         description: 'Investigamos, prototipamos y probamos hasta que usarlo se sienta natural.',
@@ -138,7 +137,6 @@ export const es = {
         projects: 'Ver proyectos de UX/UI',
       },
       {
-        slug: 'desarrollo-web',
         title: 'Desarrollo web a medida',
         titleShort: 'Desarrollo web a medida',
         description:
@@ -147,7 +145,6 @@ export const es = {
         projects: 'Ver proyectos de desarrollo',
       },
       {
-        slug: 'apps-y-plataformas',
         title: 'Apps y plataformas digitales',
         titleShort: 'Apps y plataformas',
         description: 'Productos web y móviles con cuentas, paneles y lógica de negocio propia.',
@@ -155,7 +152,6 @@ export const es = {
         projects: 'Ver proyectos de apps',
       },
       {
-        slug: 'comercio-electronico',
         title: 'Comercio electrónico',
         titleShort: 'Comercio electrónico',
         description: 'Tiendas que venden: catálogo, pagos, envíos e inventario conectados.',
@@ -163,7 +159,6 @@ export const es = {
         projects: 'Ver proyectos de e‑commerce',
       },
       {
-        slug: 'integraciones',
         title: 'Integraciones y soluciones tecnológicas',
         titleShort: 'Integraciones',
         description: 'Conectamos tus herramientas: CRM, ERP, APIs y automatizaciones que ahorran horas.',
@@ -171,7 +166,6 @@ export const es = {
         projects: 'Ver proyectos de integraciones',
       },
       {
-        slug: 'mantenimiento-y-evolucion',
         title: 'Mantenimiento y evolución',
         titleShort: 'Mantenimiento y evolución',
         description: 'Acompañamos tu producto después del lanzamiento con soporte, mejoras y métricas.',
@@ -180,6 +174,20 @@ export const es = {
       },
     ],
   },
+  servicePage: {
+    eyebrow: 'Servicios',
+    metaTitle: '{{title}} — Polpo Studio',
+    start: 'Iniciar un proyecto',
+    includedLabel: 'Qué incluye',
+    processLabel: 'Cómo lo trabajamos',
+    relatedLabel: 'Proyectos relacionados',
+    viewAll: 'Ver todos',
+    faqLabel: 'Preguntas frecuentes',
+    faqTitle: 'Lo que suelen preguntarnos.',
+    ctaText: 'Escribe tu idea y te respondemos en menos de 24 horas.',
+    armLabel: 'brazo',
+  },
+  servicePages: servicePagesEs,
   projectsSection: {
     id: 'proyectos',
     label: '02 — Proyectos',
@@ -196,6 +204,7 @@ export const es = {
     items: [
       {
         slug: 'tostadora-andina',
+        nameShort: 'Tostadora Andina — tienda de café',
         name: 'Tostadora Andina — tienda de café de especialidad',
         type: 'Sitio web + E‑commerce',
         year: '2026',
@@ -203,6 +212,7 @@ export const es = {
       },
       {
         slug: 'ruta',
+        nameShort: 'Ruta — reservas para clínicas',
         name: 'Ruta — reservas para clínicas',
         type: 'App móvil',
         year: '2026',
@@ -210,6 +220,7 @@ export const es = {
       },
       {
         slug: 'atlas',
+        nameShort: 'Atlas — panel de operaciones',
         name: 'Atlas — panel de operaciones',
         type: 'Plataforma',
         year: '2026',

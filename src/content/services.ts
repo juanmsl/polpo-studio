@@ -1,0 +1,31 @@
+import type { Language } from '../i18n/config';
+
+/*
+ * The 8 services, in the order of the landing list and the "SERVICIOS / 0N" numbering.
+ * Texts live in the locales (servicesSection.items[n] and servicePages[n]); this table holds what is not text.
+ */
+export type ProjectSlug = 'tostadora-andina' | 'ruta' | 'atlas';
+
+type Service = {
+  slugs: Record<Language, string>;
+  /** Example cases shown in "Proyectos relacionados". */
+  related: [ProjectSlug, ProjectSlug];
+};
+
+export const SERVICES: ReadonlyArray<Service> = [
+  { slugs: { es: 'estrategia-digital', en: 'digital-strategy' }, related: ['tostadora-andina', 'atlas'] },
+  { slugs: { es: 'diseno-web', en: 'web-design' }, related: ['tostadora-andina', 'atlas'] },
+  { slugs: { es: 'ux-ui', en: 'ux-ui' }, related: ['ruta', 'atlas'] },
+  { slugs: { es: 'desarrollo-web', en: 'web-development' }, related: ['tostadora-andina', 'atlas'] },
+  { slugs: { es: 'apps-y-plataformas', en: 'apps-and-platforms' }, related: ['ruta', 'atlas'] },
+  { slugs: { es: 'comercio-electronico', en: 'e-commerce' }, related: ['tostadora-andina', 'atlas'] },
+  { slugs: { es: 'integraciones', en: 'integrations' }, related: ['tostadora-andina', 'atlas'] },
+  {
+    slugs: { es: 'mantenimiento-y-evolucion', en: 'maintenance-and-evolution' },
+    related: ['tostadora-andina', 'atlas'],
+  },
+];
+
+/** Index of the service with this slug in `language`, or -1. */
+export const getServiceIndex = (slug: string | undefined, language: Language) =>
+  SERVICES.findIndex(service => service.slugs[language] === slug);

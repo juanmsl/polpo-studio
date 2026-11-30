@@ -348,6 +348,59 @@
     }
   }
 
+  /* Inner pages: full-width section with a top border and the page gutters. */
+  .inner-section {
+    border-top: 1px solid var(--color-border);
+    padding: 4rem var(--page-gutter);
+
+    @media (width >= 48rem) {
+      padding-block: 5rem;
+    }
+
+    @media (width >= 64rem) {
+      padding-block: 6rem;
+    }
+  }
+
+  /* FAQ accordion (native <details>): "+" closed, "–" in accent when open; the answer slides open. */
+  .faq-item {
+    .faq-marker::before {
+      content: '+';
+    }
+
+    &[open] .faq-marker {
+      color: var(--color-accent-text);
+
+      &::before {
+        content: '–';
+      }
+    }
+
+    summary:focus-visible {
+      outline: 2px solid var(--color-accent-text);
+      outline-offset: 4px;
+      border-radius: 4px;
+    }
+
+    &::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    &:not([open])::details-content {
+      block-size: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      &::details-content {
+        transition:
+          block-size var(--duration-slow) var(--ease-out),
+          content-visibility var(--duration-slow) allow-discrete;
+      }
+    }
+  }
+
   /* Servicios strands band: lines draw down into the 8 points, then the dots appear. */
   .strands {
     .strand {
