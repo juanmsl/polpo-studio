@@ -365,6 +365,50 @@ export const en: Translation = {
       },
     ],
   },
+  studioPage: {
+    label: 'Studio',
+    metaTitle: 'Studio — Polpo Studio',
+    intro: 'We are not a traditional agency: we are a studio where ideas find the skills to become real.',
+    whyLabel: '01 — Why Polpo',
+    whyTitle: 'Polpo is Italian for “octopus”.',
+    why: [
+      'The octopus is one of the most intelligent and curious animals there is: it adapts to any environment, solves problems and can do many things at once without losing control.',
+      'That’s how we see a digital product: strategy, design and development working at the same time, connected by one vision. Our lines —all over the site— are that idea, drawn.',
+    ],
+    principlesLabel: '02 — Principles',
+    principles: [
+      {
+        title: 'Every project is unique',
+        description: 'No templates: we start by understanding your business and the people who use it.',
+      },
+      {
+        title: 'Strategy, creativity and craft',
+        description: 'We think, design and build in the same team. No broken telephone between departments.',
+      },
+      {
+        title: 'Products that evolve',
+        description: 'We measure, learn and improve with you after launch.',
+      },
+    ],
+    commitmentsLabel: '03 — How we work with you',
+    commitments: [
+      { title: 'One single team', description: 'You talk to the same people from start to finish.' },
+      { title: 'Fixed price per stage', description: 'You know what each part costs before it starts.' },
+      { title: 'Progress every week', description: 'You see real progress, not just reports.' },
+      { title: 'After launch', description: 'We stay with you with support and improvements.' },
+    ],
+    teamLabel: '04 — Team',
+    teamTitle: 'The people behind Polpo.',
+    // Placeholders until the team is defined.
+    team: [
+      { name: 'Name to be defined', role: 'Role · to be defined' },
+      { name: 'Name to be defined', role: 'Role · to be defined' },
+      { name: 'Name to be defined', role: 'Role · to be defined' },
+    ],
+    photoPending: 'Photo to be defined',
+    ctaTitle: 'Shall we build something together?',
+    ctaText: 'Tell us your idea in one sentence.',
+  },
   contactSection: {
     id: 'contact',
     pageLabel: 'Contact',

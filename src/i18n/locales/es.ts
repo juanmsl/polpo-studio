@@ -366,6 +366,51 @@ export const es = {
       },
     ],
   },
+  studioPage: {
+    label: 'Estudio',
+    metaTitle: 'Estudio — Polpo Studio',
+    intro:
+      'No somos una agencia tradicional: somos un estudio donde las ideas encuentran las capacidades para hacerse reales.',
+    whyLabel: '01 — Por qué Polpo',
+    whyTitle: 'Polpo es “pulpo” en italiano.',
+    why: [
+      'El pulpo es uno de los animales más inteligentes y curiosos que existen: se adapta a cualquier entorno, resuelve problemas y puede hacer muchas cosas a la vez sin perder el control.',
+      'Así entendemos un producto digital: estrategia, diseño y desarrollo trabajando al mismo tiempo, conectados por una misma visión. Nuestras líneas —en todo el sitio— son esa idea dibujada.',
+    ],
+    principlesLabel: '02 — Principios',
+    principles: [
+      {
+        title: 'Cada proyecto es único',
+        description: 'No usamos plantillas: empezamos por entender tu negocio y a las personas que lo usan.',
+      },
+      {
+        title: 'Estrategia, creatividad y técnica',
+        description: 'Pensamos, diseñamos y construimos en el mismo equipo. Sin teléfonos rotos entre áreas.',
+      },
+      {
+        title: 'Productos que evolucionan',
+        description: 'Medimos, aprendemos y mejoramos contigo después del lanzamiento.',
+      },
+    ],
+    commitmentsLabel: '03 — Cómo trabajamos contigo',
+    commitments: [
+      { title: 'Un solo equipo', description: 'Hablas con las mismas personas de principio a fin.' },
+      { title: 'Precio cerrado por etapas', description: 'Sabes cuánto cuesta cada parte antes de empezarla.' },
+      { title: 'Avances cada semana', description: 'Ves el progreso real, no solo informes.' },
+      { title: 'Después del lanzamiento', description: 'Seguimos contigo con soporte y mejoras.' },
+    ],
+    teamLabel: '04 — Equipo',
+    teamTitle: 'Las personas detrás de Polpo.',
+    // Placeholders until the team is defined.
+    team: [
+      { name: 'Nombre por definir', role: 'Rol · por definir' },
+      { name: 'Nombre por definir', role: 'Rol · por definir' },
+      { name: 'Nombre por definir', role: 'Rol · por definir' },
+    ],
+    photoPending: 'Foto por definir',
+    ctaTitle: '¿Construimos algo juntos?',
+    ctaText: 'Cuéntanos tu idea en una frase.',
+  },
   contactSection: {
     id: 'contacto',
     pageLabel: 'Contacto',
