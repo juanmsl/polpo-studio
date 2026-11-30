@@ -10,6 +10,8 @@ type RibbonProps = {
   /** Varies frequency and phase so every ribbon is different. */
   seed?: number;
   lines?: number;
+  /** Fraction (0–1) of the ribbon's length that is drawn, stretched to the full width: fewer twists in small boxes. */
+  span?: number;
   className?: string;
 };
 
@@ -31,7 +33,7 @@ export const ribbonY = (seed: number, t: number, u: number, time = 0) => {
   return a + (b - a) * t;
 };
 
-const ribbonPaths = (seed: number, lines: number) => {
+const ribbonPaths = (seed: number, lines: number, span: number) => {
   const paths: Array<string> = [];
 
   for (let i = 0; i < lines; i++) {
@@ -41,7 +43,7 @@ const ribbonPaths = (seed: number, lines: number) => {
     for (let s = 0; s <= SAMPLES; s++) {
       const u = s / SAMPLES;
 
-      d += `${s === 0 ? 'M' : 'L'}${(u * WIDTH).toFixed(1)} ${(ribbonY(seed, t, u) * HEIGHT).toFixed(1)}`;
+      d += `${s === 0 ? 'M' : 'L'}${(u * WIDTH).toFixed(1)} ${(ribbonY(seed, t, u * span) * HEIGHT).toFixed(1)}`;
     }
 
     paths.push(d);
@@ -50,8 +52,8 @@ const ribbonPaths = (seed: number, lines: number) => {
   return paths;
 };
 
-export const Ribbon = ({ seed = 0, lines = 40, className }: RibbonProps) => {
-  const paths = useMemo(() => ribbonPaths(seed, lines), [seed, lines]);
+export const Ribbon = ({ seed = 0, lines = 40, span = 1, className }: RibbonProps) => {
+  const paths = useMemo(() => ribbonPaths(seed, lines, span), [seed, lines, span]);
 
   return (
     <svg

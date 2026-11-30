@@ -174,6 +174,33 @@ export const es = {
       },
     ],
   },
+  servicesPage: {
+    label: 'Servicios',
+    title: 'Ocho especialidades, una misma visión.',
+    intro:
+      'Elige uno o combínalos: trabajamos como un solo equipo desde la estrategia hasta la evolución de tu producto.',
+    metaTitle: 'Servicios — Polpo Studio',
+    descriptions: [
+      'Definimos qué construir, para quién y por qué antes de escribir código.',
+      'Sitios con identidad, claros de navegar y pensados para convertir.',
+      'Investigamos, prototipamos y probamos hasta que usarlo se sienta natural.',
+      'Sitios y plataformas rápidas, escalables y fáciles de mantener.',
+      'Productos web y móviles con cuentas, paneles y lógica propia.',
+      'Tiendas que venden: catálogo, pagos, envíos e inventario conectados.',
+      'CRM, ERP, APIs y automatizaciones que ahorran horas.',
+      'Soporte, mejoras y métricas después del lanzamiento.',
+    ],
+    shortNames: ['Estrategia', 'Diseño web', 'UX/UI', 'Desarrollo', 'Apps', 'E‑commerce', 'Integraciones', 'Evolución'],
+    combosLabel: 'Combinaciones frecuentes',
+    combosTitle: 'Los servicios funcionan mejor juntos.',
+    combos: [
+      { title: 'Lanzar una marca digital', description: 'Para emprendimientos que salen al mundo.' },
+      { title: 'Vender en línea', description: 'Para negocios que quieren su propia tienda.' },
+      { title: 'Evolucionar un producto', description: 'Para equipos con un producto en marcha.' },
+    ],
+    ctaTitle: '¿Tienes una idea?',
+    ctaText: 'Escríbela y te respondemos en menos de 24 horas.',
+  },
   servicePage: {
     eyebrow: 'Servicios',
     metaTitle: '{{title}} — Polpo Studio',

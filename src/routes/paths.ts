@@ -23,6 +23,7 @@ export type RouteId = keyof typeof ROUTE_PATHS;
 /* Route modules (relative to src/). Routes without a module are not built yet and are not registered. */
 export const ROUTE_FILES: Partial<Record<RouteId, string>> = {
   home: 'pages/home-page.tsx',
+  services: 'pages/services-page.tsx',
   service: 'pages/service-page.tsx',
   contact: 'pages/contact-page.tsx',
 };
