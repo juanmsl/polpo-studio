@@ -49,6 +49,29 @@ Dos ejes independientes: **modo** (Oscuro / Claro) y **paleta** (Violeta, Lima, 
   La escala de 6 pasos del popover (p. ej. `#EDE9FF` → `#3B2394` para `#7C5CFF`) es solo de visualización y sigue el componente "Popover · Tono personalizado" de Figma.
 - Proporción 60 · 30 · 10: fondo · superficies y texto · acento.
 
+### Acento-2 como color de texto (hover, enlaces, degradados)
+
+`acento-2` está pensado para el modo oscuro. Cuando se usa como **color de texto**, en modo claro se reemplaza por una versión derivada con contraste garantizado:
+
+- **Modo oscuro:** `acento-2` tal cual (para el degradado de "idea." se aclara 35 % hacia blanco).
+- **Modo claro:** partir de la mezcla 50/50 de `acento-2` y `acento-profundo` y oscurecer (×0,97 por canal, paso a paso) hasta alcanzar, **contra la superficie donde está el texto** (`tema/superficie` en tarjetas, `tema/fondo` en la página):
+  - **4,5:1 para texto normal** — enlaces, hover de enlaces, etiquetas, botones de texto (AA).
+  - **3:1 para texto grande** (≥ 24 px, o ≥ 18,66 px SemiBold) — p. ej. el final del degradado de "idea.".
+- Vale para todas las paletas y para el tono personalizado (calcular en tiempo de ejecución o al cambiar de paleta).
+- Mantener el subrayado en los hover de enlaces aunque el color ya cumpla.
+
+Referencia en modo claro sobre tarjeta blanca (`#FFFFFF`), texto normal 4,5:1:
+
+| Paleta | Texto normal (4,5:1) | Texto grande (3:1, sobre `#F6F4FB`) |
+|---|---|---|
+| Violeta | `#9E4FD7` | `#B25AF3` |
+| Lima | `#348649` | `#3D9C55` |
+| Coral | `#B65D46` | `#DB6F54` |
+| Cian | `#1E7ABC` | `#228AD4` |
+| Ámbar | `#C45020` | `#E45E25` |
+
+Sobre `tema/fondo` claro (`#F6F4FB`), texto normal: Violeta `#944BCA` · Lima `#317E45` · Coral `#AB5742` · Cian `#1C73B1` · Ámbar `#B84C1E`.
+
 ## 2. Tipografía
 
 Familias: **Sora** (Regular 400, SemiBold 600; Bold 700 solo en el logotipo) y **JetBrains Mono** (Regular 400, Medium 500). Máximo dos pesos de Sora por pantalla.
