@@ -290,6 +290,22 @@ export const traceSpline = (
   }
 };
 
+/** SVG path ("d") of the same Catmull-Rom spline as traceSpline, for the SVG illustrations. */
+export const splinePath = (points: Array<Point>) => {
+  const count = points.length;
+  const at = (index: number) => points[Math.min(count - 1, Math.max(0, index))];
+  const f = (value: number) => value.toFixed(1);
+  let d = `M${f(points[0][0])} ${f(points[0][1])}`;
+
+  for (let i = 0; i < count - 1; i++) {
+    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+
+    d += `C${f(p1[0] + (p2[0] - p0[0]) / 6)} ${f(p1[1] + (p2[1] - p0[1]) / 6)} ${f(p2[0] - (p3[0] - p1[0]) / 6)} ${f(p2[1] - (p3[1] - p1[1]) / 6)} ${f(p2[0])} ${f(p2[1])}`;
+  }
+
+  return d;
+};
+
 export const easeInOutCubic = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 /** e = t²(3 − 2t) */

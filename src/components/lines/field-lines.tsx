@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 
+import { FIELD, splinePath, type Point } from '@/components/lines/geometry';
 import { cn } from '@/lib/cn';
 
 /*
@@ -8,15 +9,16 @@ import { cn } from '@/lib/cn';
  * Colors come from the tokens (line-base → accent) with color-mix, so they follow the palette and mode.
  */
 const STEP_X = 10;
-const STEP_Y = 12;
+const STEP_Y = 20;
 const SIGMA = 120;
 const PUSH = 70;
 const EASING = 0.12;
 /** Lens rest position, relative to the box (0–1). */
 const REST: [number, number] = [0.8, 0.5];
 
-const buildPath = (x: number, height: number, lens: [number, number]) => {
-  let d = '';
+/* Same displacement as the banner's Campo, drawn through its points with the same Catmull-Rom spline. */
+const buildPath = (x: number, height: number, lens: Point) => {
+  const points: Array<Point> = [];
   let closeness = 0;
 
   for (let y = -STEP_Y; y <= height + STEP_Y; y += STEP_Y) {
@@ -26,10 +28,10 @@ const buildPath = (x: number, height: number, lens: [number, number]) => {
     const force = Math.exp(-(distance * distance) / (2 * SIGMA * SIGMA));
 
     closeness = Math.max(closeness, force);
-    d += `${d ? 'L' : 'M'}${(x + (dx / distance) * PUSH * force).toFixed(1)} ${(y + (dy / distance) * PUSH * force * 0.35).toFixed(1)}`;
+    points.push([x + (dx / distance) * PUSH * force, y + (dy / distance) * PUSH * force * FIELD.verticalPush]);
   }
 
-  return { d, closeness };
+  return { d: splinePath(points), closeness };
 };
 
 /** Fills its positioned parent; pointer moves over that parent drive the lens. */
@@ -47,8 +49,8 @@ export const FieldLines = ({ className }: { className?: string }) => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let width = 0;
     let height = 0;
-    let lens: [number, number] = [0, 0];
-    let target: [number, number] = [0, 0];
+    let lens: Point = [0, 0];
+    let target: Point = [0, 0];
     let rafId = 0;
     let paths: Array<SVGPathElement> = [];
 
@@ -72,7 +74,7 @@ export const FieldLines = ({ className }: { className?: string }) => {
       }
     };
 
-    const moveTo = (point: [number, number]) => {
+    const moveTo = (point: Point) => {
       target = point;
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(tick);
