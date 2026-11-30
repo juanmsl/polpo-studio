@@ -409,6 +409,40 @@
     }
   }
 
+  /* 404: big outlined number and the lost line drawing itself in. */
+  .error-outline {
+    color: transparent;
+    -webkit-text-stroke: 1.5px color-mix(in oklab, var(--color-accent-ui) 75%, transparent);
+  }
+
+  .lost-line {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: lost-line-draw 2.4s var(--ease-in-out) 0.3s both;
+    }
+  }
+
+  .lost-line-dot {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: lost-line-dot 0.4s var(--ease-out) 2.6s both;
+    }
+  }
+
+  @keyframes lost-line-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes lost-line-dot {
+    from {
+      opacity: 0;
+      scale: 0;
+    }
+  }
+
   /* Inner pages: full-width section with a top border and the page gutters. */
   .inner-section {
     border-top: 1px solid var(--color-border);

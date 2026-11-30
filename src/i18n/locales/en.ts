@@ -587,6 +587,21 @@ export const en: Translation = {
   notFound: {
     eyebrow: 'Error 404 · Page not found',
     title: 'We looked under every single line… nothing.',
+    text: 'The link may be broken or the page may have moved. Try one of these paths:',
+    paths: ['Home', 'Services', 'Projects', 'Contact'],
+    pathsLabel: 'Paths',
     backHome: 'Back to home',
+    report: 'Report broken link',
+    reportSubject: 'Broken link on polpo.studio',
+    reportBody: 'I found a broken link: {{url}}',
+  },
+  serverError: {
+    eyebrow: 'Error 500 · Ref {{ref}}',
+    title: 'Something got tangled on our side.',
+    text: 'We’re already untangling it. Try again in a few minutes; if the problem persists, write to us and we’ll fix it.',
+    retry: 'Try again',
+    write: 'Write to us',
+    status: 'Service status: checking',
+    metaTitle: 'Something got tangled — Polpo Studio',
   },
 };

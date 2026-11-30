@@ -595,7 +595,22 @@ export const es = {
   notFound: {
     eyebrow: 'Error 404 · Página no encontrada',
     title: 'Buscamos hasta debajo de cada línea… y nada.',
+    text: 'Puede que el enlace esté roto o que la página haya cambiado de lugar. Prueba con alguno de estos caminos:',
+    paths: ['Inicio', 'Servicios', 'Proyectos', 'Contacto'],
+    pathsLabel: 'Caminos',
     backHome: 'Volver al inicio',
+    report: 'Reportar enlace roto',
+    reportSubject: 'Enlace roto en polpo.studio',
+    reportBody: 'Encontré un enlace roto: {{url}}',
+  },
+  serverError: {
+    eyebrow: 'Error 500 · Ref {{ref}}',
+    title: 'Algo se enredó de nuestro lado.',
+    text: 'Ya estamos desenredándolo. Intenta de nuevo en unos minutos; si el problema sigue, escríbenos y lo resolvemos.',
+    retry: 'Reintentar',
+    write: 'Escríbenos',
+    status: 'Estado del servicio: revisando',
+    metaTitle: 'Algo se enredó — Polpo Studio',
   },
 };
 
