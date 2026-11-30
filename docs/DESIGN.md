@@ -49,6 +49,34 @@
 - Aviso de cookies: Aceptar / Solo necesarias / Configurar, abajo a la izquierda.
 - Legales: **texto de referencia, debe revisarlo un abogado** (Ley 1581 de 2012).
 
+- **Móvil y tablet de páginas internas (Figma, página 15):** las 6 plantillas en 390 px y 834 px. Patrones:
+  - Márgenes 24 px (móvil) / 48 px (tablet); secciones con 64 / 80 px de padding vertical.
+  - Móvil: todo en una columna; títulos con los estilos `Polpo/Móvil/*`. Tablet: rejillas de tarjetas a 2 columnas (4 o 2 elementos), 3 tarjetas apiladas; equipo del Estudio en 3 columnas; "Display" baja a H1.
+  - Navegación y pie de página: los de la landing móvil / tablet.
+  - Hero de servicio: móvil = texto y luego el brazo a ancho completo; tablet = texto + brazo lado a lado.
+  - Tarjetas de la página Servicios: el brazo se reduce (55 %) y va arriba a la derecha.
+  - Preguntas frecuentes: título arriba y acordeón debajo.
+  - Caso: los pies de imagen van debajo de cada visual.
+  - Terminal del llamado a la acción: ocupa el ancho disponible; el texto de la idea se recorta (en código puede desplazarse horizontalmente).
+  - Política y Términos no tienen versión propia: son texto en una columna con los mismos márgenes.
+
+- **Enlaces legales (opción B, página 16 de Figma):** el pie de página suma una sexta columna **LEGAL** después de REDES, con: Política de datos · Términos · Preferencias de cookies (este último reabre el panel de "Configurar" del aviso de cookies). En móvil y tablet, LEGAL va como un grupo más de enlaces del pie. Además se enlazan desde el aviso de cookies y desde el formulario de contacto.
+
+- **Aviso de cookies · "Configurar" (opción A, página 17 de Figma):** el aviso crece en el mismo lugar y muestra:
+  - Título "Elige qué cookies aceptas" + "Puedes cambiarlo cuando quieras desde "Preferencias de cookies" en el pie de página."
+  - Interruptor **Necesarias** (activo, bloqueado, 50 % de opacidad, etiqueta "Siempre activas") — "Hacen que el sitio funcione: idioma, tema y seguridad."
+  - Interruptor **Medición** (apagado por defecto) — "Nos ayudan a entender qué páginas se usan. Anónimas."
+  - Botones: **Guardar preferencias** (primario) · **Aceptar todas** (secundario).
+  - "Preferencias de cookies" (columna Legal del pie) y el botón de la Política de datos reabren el aviso directamente en este estado.
+  - Interruptor: 40 × 24 px, radio 12; activo = acento con perilla blanca a la derecha; inactivo = linea-base con perilla texto-suave a la izquierda; `role="switch"` y foco visible.
+
+- **Combinaciones frecuentes (página Servicios; A + C, página 18 de Figma):**
+  - Cada servicio de la lista ("→ 01 Estrategia"…) es un enlace a su página. **Por defecto en blanco (`tema/texto`)**, igual que en el diseño; en hover/foco pasa a `acento-2` y se subraya (150 ms). En modo claro usa la versión de texto normal con contraste 4,5:1 (ver `SYSTEM-DESIGN.md` › Acento-2 como color de texto).
+  - Debajo de la lista, botón de texto **"Empezar con este paquete →"**, enlace aparte a Contacto con el paquete ya elegido en el formulario (p. ej. `/contacto?paquete=lanzar-marca`).
+  - La tarjeta completa **no** es un enlace (evita enlaces anidados).
+
+- **Autorización de datos en el formulario (opción B, página 19 de Figma):** casilla **obligatoria** justo antes de "Enviar idea": "Acepto la política de tratamiento de datos." (enlace subrayado a la Política). Sin marcar → no envía y muestra en `tema/error`: "↳ Marca la casilla para poder enviar tu idea." Casilla 18 × 18 px, radio 5, marcada = acento con ✓ blanco; área táctil mínima 44 px (toda la línea es clicable); guardar fecha/hora de la aceptación con el envío.
+
 ## Marca y recursos
 - Logos: Horizontal, Apilado, Palabra, Navegación. Espacio de respeto = altura de la O; mínimo 96 px (logo) / 16 px (isotipo).
 - Iconos de app con exportación configurada en Figma: favicon 16/32/48 + favicon.svg, apple-touch-icon 180, PWA 192/512, maskable 512 (zona segura 80 %), variantes clara y sobre acento, avatar de redes 400.

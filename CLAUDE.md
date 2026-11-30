@@ -40,6 +40,15 @@ El nombre viene de *polpo* (“pulpo” en italiano): inteligencia, curiosidad, 
 | 08 · Marca y recursos | Isotipo, logos, favicons/iconos de app, iconos de interfaz, imágenes OG, 404 y 500 |
 | 09 · Tablet | Landing a 834 px |
 | 10 · Loader inicial | Opción **B** elegida, con especificación de movimiento |
+| 11 · Decisión · Acento-2 | Regla de acento-2 del tono personalizado (opción **A**) |
+| 12 · Decisión · Selector de idioma | Comportamiento ES / EN (opción **A**) |
+| 13 · Decisión · "idea." del titular | Degradado de tokens solo en escritorio (opción **A**) |
+| 14 · Páginas de servicio | Los otros 7 servicios (contenido de ejemplo); la plantilla 04 está en la página 07 |
+| 15 · Páginas internas · móvil y tablet | Las 6 plantillas internas (Servicio, Caso, Proyectos, Servicios, Estudio, Contacto) a 390 y 834 px |
+| 16 · Decisión · Enlaces legales | Columna "Legal" en el pie (opción **B**) |
+| 17 · Decisión · Configurar cookies | Interruptores dentro del aviso (opción **A**) |
+| 18 · Decisión · Combinaciones frecuentes | Enlaces a cada servicio + botón a Contacto (**A + C**, enlaces en blanco) |
+| 19 · Decisión · Aviso de datos en formulario | Casilla obligatoria (opción **B**) |
 
 ## Decisiones clave (resumen)
 
